@@ -1,0 +1,1369 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no" />
+<title>Foundations of Health &amp; Illness QBank</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg1:#16191f;--bg2:#16191f;--bg3:#16191f;--bg-card:#1f242d;--bg-surface:#252b36;--border-card:#323946;--primary:#6c92b8;--primary-dark:#54779c;--accent:#b89c5e;--danger:#b86565;--success:#5c946b;--text:#d5dbe3;--muted:#9aa4b2;--radius:16px;--shadow:0 4px 14px rgba(0,0,0,0.28);--glow:none;--max-width:600px}
+body.light{--bg1:#d8dde3;--bg2:#d8dde3;--bg3:#d8dde3;--bg-card:#e5e8ec;--bg-surface:#eceef1;--border-card:#c2c9d2;--primary:#456888;--primary-dark:#375470;--accent:#9a7b3e;--danger:#9a4b4b;--success:#3f6e49;--text:#2c323b;--muted:#4e5764;--shadow:0 2px 10px rgba(30,41,59,0.08);--glow:none;background:#d8dde3!important;background-image:none!important;animation:none!important}
+body{font-family:"Segoe UI","Cairo","Tahoma",sans-serif;background:var(--bg1);min-height:100vh;color:var(--text);display:flex;flex-direction:column;align-items:center;padding:12px 10px;transition:background .4s,color .3s}
+.app{width:100%;max-width:var(--max-width);position:relative;z-index:1}
+.top-header{text-align:center;padding:8px 0 4px}
+.top-header h1{font-size:1.8rem;font-weight:800;color:var(--text)}
+.top-header .sub{font-size:.9rem;color:var(--primary);font-weight:600}
+.top-header .creator{font-size:.7rem;color:var(--muted);margin-top:4px}
+.top-header .creator .name{color:var(--text);font-weight:700}
+.theme-toggle-wrap{display:flex;justify-content:flex-end;margin-bottom:6px}
+.theme-toggle{display:flex;background:var(--bg-card);border:1px solid var(--border-card);border-radius:30px;padding:3px;gap:2px}
+.theme-toggle button{background:transparent;border:none;padding:4px 14px;border-radius:30px;font-size:.8rem;color:var(--muted);cursor:pointer;transition:.3s}
+.theme-toggle button.active{background:var(--primary);color:#eceef1;font-weight:700}
+.card{background:var(--bg-card);border:1px solid var(--border-card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 14px;margin-bottom:14px;transition:transform .2s,background .3s,border .3s;color:var(--text)}
+.card-title{margin:0 0 12px;font-size:1rem;border-inline-start:3px solid var(--primary);padding-inline-start:10px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.card-title i{color:var(--accent);margin-left:6px}
+.card-title .select-all-btn{background:var(--bg-surface);border:1px solid var(--border-card);color:var(--text);border-radius:10px;padding:3px 10px;font-size:.7rem;cursor:pointer;transition:.2s;font-weight:600}
+.card-title .select-all-btn:hover{background:var(--primary);color:#eceef1;border-color:var(--primary)}
+.action-icons{display:flex;justify-content:space-around;gap:6px;flex-wrap:wrap}
+.action-icon{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:6px 14px;border-radius:12px;border:1.5px solid transparent;background:transparent;color:var(--muted);font-size:.7rem;font-weight:600;min-width:56px}
+.action-icon .icon{font-size:1.5rem}
+.action-icon .label{font-size:.55rem}
+.action-icon.active{border-color:var(--primary);background:var(--bg-surface);color:var(--text)}
+.sub-options{display:none;padding:8px 10px;margin-top:6px;background:var(--bg-surface);border-radius:12px;border:1px solid var(--border-card);flex-wrap:wrap;gap:6px;justify-content:center}
+.sub-options.show{display:flex}
+.sub-options .action-btn{border:1px solid var(--border-card);background:var(--bg-card);border-radius:12px;padding:5px 16px;font-size:.75rem;font-weight:600;color:var(--muted);cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.sub-options .action-btn.active{border-color:var(--primary);background:var(--primary);color:#eceef1}
+.section-list{display:flex;flex-direction:column;gap:10px}
+.lecture-group{border:1px solid var(--border-card);border-radius:12px;background:var(--bg-surface);overflow:hidden}
+.lecture-header{display:flex;align-items:center;justify-content:space-between;padding:10px;gap:8px;cursor:pointer;background:var(--bg-surface);border-bottom:1px solid transparent}
+.lecture-group.expanded .lecture-header{border-bottom-color:var(--border-card)}
+.lec-check-wrap{display:inline-flex;align-items:center;justify-content:center;padding:3px;cursor:pointer;flex-shrink:0}
+.lec-check{width:19px;height:19px;border-radius:5px;border:1.5px solid var(--muted);display:inline-flex;align-items:center;justify-content:center;font-size:.68rem;color:#eceef1;background:var(--bg-card)}
+.lecture-header.active .lec-check{background:var(--primary);border-color:var(--primary)}
+.lecture-header.partial .lec-check{background:var(--accent);border-color:var(--accent)}
+.lec-title-wrap{flex:1;min-width:0;text-align:right}
+.lec-title{font-size:.88rem;font-weight:700;line-height:1.4;color:var(--text);display:block}
+.lec-sub-meta{font-size:.72rem;color:var(--muted);margin-top:2px;display:block}
+.lec-actions{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.lec-expand-icon{color:var(--muted);font-size:.82rem;transition:transform .2s;margin-inline-start:2px}
+.lecture-group.expanded .lec-expand-icon{transform:rotate(180deg)}
+.lecture-parts{display:none;flex-direction:column;gap:6px;padding:8px;background:var(--bg-card)}
+.lecture-group.expanded .lecture-parts{display:flex}
+.section-item{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--border-card);border-radius:10px;padding:8px 10px;cursor:pointer;transition:all .15s;font-size:.85rem;color:var(--text);gap:7px;background:var(--bg-surface)}
+.section-item.active{border-color:var(--primary)}
+.part-check-btn{width:19px;height:19px;border-radius:5px;border:1.5px solid var(--muted);background:var(--bg-card);color:transparent;display:inline-flex;align-items:center;justify-content:center;font-size:.65rem;cursor:pointer;flex-shrink:0}
+.section-item.active .part-check-btn{background:var(--primary);border-color:var(--primary);color:#eceef1}
+.section-item .sec-title{flex:1;min-width:0;text-align:right;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.section-item .part-ar{direction:rtl;text-align:right;font-size:.84rem;font-weight:700;color:var(--text)}
+.section-item .part-en{direction:ltr;text-align:left;font-size:.74rem;color:var(--muted);font-weight:600}
+.part-btns{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.play-part-btn{background:var(--primary);border:none;color:#eceef1;cursor:pointer;font-size:.72rem;padding:4px 8px;border-radius:8px;display:inline-flex;align-items:center;gap:3px;font-weight:700}
+.section-item .cnt,.lecture-header .cnt{background:var(--bg-card);border:1px solid var(--border-card);color:var(--text);border-radius:20px;padding:2px 8px;font-size:.7rem;font-weight:700;min-width:32px;text-align:center}
+.lecture-header .info-btn,.section-item .info-btn{background:none;border:none;color:var(--muted);cursor:pointer;font-size:1rem;padding:0 4px}
+.lecture-header .info-btn:hover,.section-item .info-btn:hover{color:var(--primary)}
+#section-explanation{margin-top:12px;padding:16px;background:var(--bg-surface);border-radius:var(--radius);border:1px solid var(--border-card);display:none}
+#section-explanation.show{display:block}
+.explain-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.explain-controls{display:flex;gap:6px;align-items:center}
+.explain-controls .lang-btn{background:var(--bg-card);border:1px solid var(--border-card);color:var(--muted);padding:4px 10px;border-radius:20px;font-size:.7rem;cursor:pointer;font-weight:600}
+.explain-controls .lang-btn.active{border-color:var(--primary);background:var(--primary);color:#eceef1}
+.explain-controls .close-explain{background:none;border:none;color:var(--muted);font-size:1.2rem;cursor:pointer}
+.explain-controls .close-explain:hover{color:var(--danger)}
+#explain-text{font-size:.9rem;line-height:2;color:var(--text);background:var(--bg-card);border:1px solid var(--border-card);padding:12px;border-radius:10px;min-height:60px;white-space:pre-wrap}
+#explain-text.en{direction:ltr;text-align:left}
+#explain-text.ar{direction:rtl;text-align:right}
+.big-btn{width:100%;padding:14px;border:none;border-radius:12px;background:var(--primary);color:#eceef1;font-size:1rem;font-weight:700;cursor:pointer;box-shadow:var(--shadow);transition:all .15s;position:relative;overflow:hidden;margin-bottom:14px}
+.big-btn.secondary{background:var(--bg-surface);color:var(--text);border:1px solid var(--border-card)}
+.big-btn.warn{background:var(--accent);color:#eceef1}
+.big-btn.danger{background:var(--danger);color:#eceef1}
+.big-btn:disabled{opacity:.5;cursor:not-allowed}
+.stats-row{display:flex;justify-content:space-around;gap:8px;text-align:center;margin:6px 0}
+.stats-row .stat .num{font-size:1.4rem;font-weight:800;color:var(--text)}
+.stats-row .stat .lbl{font-size:.7rem;color:var(--muted)}
+.progress-stats{display:flex;align-items:center;gap:16px}
+.progress-ring{position:relative;width:70px;height:70px;flex-shrink:0}
+.progress-ring svg{transform:rotate(-90deg);width:70px;height:70px}
+.progress-ring .bg{fill:none;stroke:var(--border-card);stroke-width:6}
+.progress-ring .fg{fill:none;stroke:var(--primary);stroke-width:6;stroke-linecap:round;stroke-dasharray:176;stroke-dashoffset:176;transition:stroke-dashoffset .6s}
+.progress-ring .center-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:700;color:var(--text)}
+.weak-link{margin-top:10px;font-size:.75rem;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:6px}
+.weak-link i{color:var(--accent)}
+.action-row-bottom{display:flex;gap:8px;margin-top:10px}
+.action-row-bottom .big-btn{flex:1;font-size:.75rem;padding:8px;margin-top:0;margin-bottom:0}
+#screen-quiz,#screen-results{display:none}
+#screen-quiz.active,#screen-results.active{display:block}
+.quiz-meta{display:flex;justify-content:space-between;align-items:center;font-size:.75rem;color:var(--muted);margin-bottom:8px}
+#timer-badge{font-weight:600;font-size:.8rem;background:var(--bg-card);padding:2px 12px;border-radius:30px;border:1px solid var(--border-card);color:var(--text)}
+#timer-badge.warn{background:rgba(255,213,79,0.15);border-color:var(--accent);color:var(--accent)}
+#timer-badge.danger{background:rgba(239,83,80,0.2);border-color:var(--danger);color:var(--danger);animation:pulse .7s infinite alternate}
+@keyframes pulse{0%{opacity:1}100%{opacity:.5}}
+.progress-wrap{background:var(--border-card);border-radius:30px;height:4px;overflow:hidden;margin-bottom:12px}
+.progress-bar{height:100%;background:var(--primary);width:0%;transition:width .3s}
+.quiz-part-nav{display:flex;align-items:center;gap:6px;margin-bottom:10px;background:var(--bg-card);border:1px solid var(--border-card);padding:6px 8px;border-radius:12px}
+.part-nav-btn{background:var(--bg-surface);border:1px solid var(--border-card);color:var(--text);border-radius:8px;padding:6px 9px;font-size:.76rem;font-weight:700;cursor:pointer;flex-shrink:0}
+.part-nav-btn:disabled{opacity:.4;cursor:not-allowed}
+.part-select{flex:1;min-width:0;background:var(--bg-surface);color:var(--text);border:1px solid var(--border-card);border-radius:8px;padding:6px 8px;font-size:.8rem;font-weight:600;font-family:inherit}
+.grid-toggle-btn{background:var(--bg-surface);border:1px solid var(--border-card);color:var(--text);padding:3px 10px;border-radius:20px;font-size:.75rem;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-weight:600;transition:.2s}
+#questions-grid-container{margin-bottom:12px;padding:12px;background:var(--bg-card);border-radius:12px;border:1px solid var(--border-card);display:none}
+#questions-grid-container.show{display:block}
+.grid-title{font-size:.75rem;color:var(--muted);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.q-grid-scroll{max-height:240px;overflow-y:auto;padding-inline-end:4px}
+.q-grid-group-title{font-size:.75rem;font-weight:700;color:var(--text);margin:8px 0 5px;padding-bottom:3px;border-bottom:1px solid var(--border-card);direction:ltr;text-align:left}
+.q-grid-group-title:first-child{margin-top:0}
+.q-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:6px;direction:ltr}
+.grid-btn{width:100%;height:34px;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:.8rem;font-weight:700;border:1px solid var(--border-card);background:var(--bg-surface);color:var(--text);cursor:pointer;transition:all .15s}
+.grid-btn:hover{border-color:var(--primary);color:var(--primary)}
+.grid-btn.current{border:2px solid var(--primary)!important;box-shadow:0 0 10px rgba(0,212,255,0.4);font-weight:900}
+.grid-btn.answered-correct{background:var(--success)!important;border-color:var(--success)!important;color:#eceef1!important}
+.grid-btn.answered-wrong{background:var(--danger)!important;border-color:var(--danger)!important;color:#eceef1!important}
+.q-header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.q-tag{display:inline-block;background:var(--bg-surface);color:var(--text);font-size:.65rem;font-weight:700;padding:2px 12px;border-radius:30px;border:1px solid var(--border-card)}
+.q-en{font-size:1.04rem;font-weight:700;color:var(--text);margin-bottom:8px;line-height:1.65;direction:ltr;text-align:left;word-wrap:break-word}
+.q-ar{font-size:.95rem;color:var(--text);background:var(--bg-surface);border-inline-start:3px solid var(--primary);padding:9px 11px;border-radius:8px;margin-bottom:14px;line-height:1.75;direction:rtl;text-align:right;word-wrap:break-word;font-weight:600}
+.options{display:flex;flex-direction:column;gap:8px}
+.option{display:flex;flex-direction:column;align-items:stretch;gap:4px;border:1px solid var(--border-card);border-radius:12px;padding:10px 14px;cursor:pointer;transition:all .15s;background:var(--bg-surface);direction:ltr}
+.option .opt-en{font-weight:700;color:var(--text);font-size:.94rem;direction:ltr;text-align:left}
+.option .opt-ar{color:var(--muted);font-size:.86rem;direction:rtl;text-align:right;font-weight:600}
+.option .mark{display:none}
+.option.selected{border:2px solid var(--primary)}
+.option.correct{border:2px solid var(--success);background:rgba(63,110,73,0.14)}
+.option.wrong{border:2px solid var(--danger);background:rgba(154,75,75,0.14)}
+.option.disabled{cursor:default;opacity:.92}
+.feedback-box{margin-top:12px;padding:12px;border-radius:12px;font-size:.85rem;line-height:1.6;background:var(--bg-surface);color:var(--text);border:1px solid var(--border-card)}
+.feedback-box.correct{border-inline-start:4px solid var(--success)}
+.feedback-box.wrong{border-inline-start:4px solid var(--danger)}
+.feedback-box .fb-title{font-weight:700;margin-bottom:4px}
+.nav-row{display:flex;gap:8px;margin-top:12px}
+.nav-row .big-btn{flex:1;margin-top:0;margin-bottom:0;font-size:.85rem;padding:10px}
+.score-circle{width:120px;height:120px;border-radius:50%;margin:8px auto 14px;display:flex;align-items:center;justify-content:center;flex-direction:column;background:conic-gradient(var(--primary) calc(var(--pct)*1%),var(--border-card) 0);position:relative}
+.score-circle::before{content:"";position:absolute;width:90px;height:90px;background:var(--bg-card);border-radius:50%}
+.score-circle .pct{position:relative;font-size:1.8rem;font-weight:900;color:var(--text)}
+.score-circle .lbl{position:relative;font-size:.7rem;color:var(--muted)}
+.mistake-item{border:1px solid var(--border-card);border-radius:12px;padding:12px;margin-bottom:10px;background:var(--bg-surface)}
+.mistake-item .m-q{font-weight:700;margin-bottom:2px;direction:ltr;text-align:left}
+.mistake-item .m-you{color:var(--danger);font-size:.8rem}
+.mistake-item .m-correct{color:var(--success);font-size:.8rem}
+.mistake-toggle{background:none;border:1px solid var(--border-card);border-radius:8px;padding:4px 12px;cursor:pointer;color:var(--text);font-size:.75rem;margin-top:6px}
+.mistake-detail{margin-top:10px;border:1px solid var(--border-card);border-radius:10px;padding:12px;background:var(--bg-card);direction:ltr;text-align:left}
+.mistake-detail .opt-row{display:flex;align-items:center;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border-card)}
+.mistake-detail .opt-row:last-child{border-bottom:none}
+.mistake-detail .opt-label{flex:1}
+.mistake-detail .opt-status{font-size:1rem;margin-left:8px}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:.7rem;margin-top:20px;margin-bottom:8px;opacity:.7}
+footer .name{color:var(--primary);font-weight:700}
+.word-en{display:inline-block;cursor:default;transition:background .15s,transform .1s;padding:1px 2px;border-radius:4px;direction:ltr}
+.word-en:active{background:rgba(79,195,247,0.15);transform:scale(.97)}
+.word-en.speaking{background:rgba(255,213,79,0.25);box-shadow:0 0 10px rgba(255,213,79,0.2)}
+.speech-hint{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--bg-card);color:var(--text);padding:6px 18px;border-radius:30px;font-size:.8rem;pointer-events:none;opacity:0;transition:opacity .3s;z-index:999;border:1px solid var(--border-card)}
+.speech-hint.show{opacity:1}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,0.25);transform:scale(0);animation:rippleAnim .5s linear;pointer-events:none}
+@keyframes rippleAnim{to{transform:scale(3);opacity:0}}
+.tf-badge{display:inline-block;font-size:.6rem;font-weight:700;padding:1px 8px;border-radius:12px;margin-right:6px;background:rgba(79,195,247,0.15);color:var(--primary)}
+.pdf-all-btn{background:var(--bg-surface);border:1px solid var(--border-card);color:var(--danger);border-radius:10px;padding:3px 10px;font-size:.72rem;cursor:pointer;transition:.15s;font-weight:700;display:inline-flex;align-items:center;gap:4px}
+.pdf-all-btn:hover{background:var(--danger);color:#eceef1;border-color:var(--danger)}
+.pdf-btn{background:var(--bg-card);border:1px solid var(--border-card);color:var(--danger);cursor:pointer;font-size:.72rem;padding:4px 7px;border-radius:8px;display:inline-flex;align-items:center;gap:3px;font-weight:700;transition:.15s;flex-shrink:0}
+.pdf-btn:hover{background:var(--danger);color:#eceef1;border-color:var(--danger)}
+.pdf-modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.62);display:none;align-items:center;justify-content:center;z-index:1000;padding:16px}
+.pdf-modal-backdrop.show{display:flex}
+.pdf-modal{width:100%;max-width:440px;background:var(--bg-card);border:1px solid var(--border-card);border-radius:16px;padding:18px 16px;color:var(--text);box-shadow:var(--shadow)}
+.pdf-modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border-card)}
+.pdf-modal-title{font-size:1rem;font-weight:800;display:flex;align-items:center;gap:8px;color:var(--text)}
+.pdf-modal-title i{color:var(--danger)}
+.pdf-modal-close{background:none;border:none;color:var(--muted);font-size:1.2rem;cursor:pointer;padding:4px}
+.pdf-modal-sub{font-size:.82rem;color:var(--muted);margin-bottom:12px;line-height:1.5}
+.pdf-opt-group{margin-bottom:12px}
+.pdf-opt-label{font-size:.78rem;font-weight:700;margin-bottom:6px;display:block;color:var(--text)}
+.pdf-radio-list{display:flex;flex-direction:column;gap:6px}
+.pdf-radio-item,.pdf-check-row{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--border-card);border-radius:10px;cursor:pointer;font-size:.82rem;background:var(--bg-surface);color:var(--text)}
+.pdf-radio-item input,.pdf-check-row input{accent-color:var(--primary);cursor:pointer;width:16px;height:16px}
+.pdf-progress-wrap{display:none;margin:10px 0 12px;padding:10px;border-radius:10px;background:var(--bg-surface);border:1px solid var(--border-card)}
+.pdf-progress-wrap.show{display:block}
+.pdf-progress-text{font-size:.78rem;margin-bottom:6px;font-weight:700;color:var(--primary);text-align:center}
+.pdf-progress-track{height:6px;border-radius:10px;background:var(--border-card);overflow:hidden}
+.pdf-progress-fill{height:100%;width:0%;background:var(--primary);transition:width .2s}
+.pdf-actions{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.pdf-actions .big-btn{margin-bottom:0;padding:11px;font-size:.9rem}
+#print-area{display:none;background:#fff;color:#1e293b;direction:rtl;font-family:"Tahoma","Segoe UI","Cairo",sans-serif}
+.pdf-page-box{width:1400px!important;background:#fff;color:#1e293b;padding:16px 22px!important;font-family:"Tahoma","Segoe UI","Cairo",sans-serif;direction:rtl}
+.pdf-doc-header{border:1.5px solid #375470;border-radius:8px;padding:8px 12px;margin-bottom:8px;background:#f1f5f9;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.pdf-doc-header h2{font-size:20px!important;color:#1e293b;margin:0}
+.pdf-doc-header .pdf-meta{font-size:14px!important;color:#475569}
+.pdf-q-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;align-items:start;direction:ltr!important}
+.pdf-part-banner{grid-column:1 / -1;background:#e2e8f0;border-inline-start:4px solid #375470;border-radius:6px;padding:6px 10px;margin:2px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;break-inside:avoid;page-break-inside:avoid}
+.pdf-part-banner .pb-en{direction:ltr;text-align:left;font-size:20px!important;font-weight:800;color:#1e293b}
+.pdf-part-banner .pb-ar{direction:rtl;text-align:right;font-size:16px!important;color:#475569;font-weight:700}
+.pdf-q-card{border:1px solid #cbd5e1;border-radius:8px!important;padding:8px 10px!important;background:#fff;break-inside:avoid;page-break-inside:avoid}
+.pdf-q-en{direction:ltr;text-align:left;unicode-bidi:isolate;font-size:20px!important;font-weight:700;color:#0f172a;line-height:1.32!important;margin-bottom:3px}
+.pdf-q-tag-inline{display:inline-block;font-size:12px!important;font-weight:700;padding:1px 6px;border-radius:5px;background:#e2e8f0;color:#1e293b;margin-inline-start:6px;vertical-align:middle}
+.pdf-q-ar{direction:rtl;text-align:right;unicode-bidi:isolate;font-size:16px!important;color:#334155;line-height:1.38!important;margin-bottom:5px}
+.pdf-opts{display:flex;flex-direction:column;gap:3px}
+.pdf-opts.pdf-opts-tf{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.pdf-opt{display:flex;flex-direction:row;direction:ltr;align-items:baseline;justify-content:space-between;gap:8px;padding:4px 8px!important;border:1px solid #e2e8f0;border-radius:5px;background:#f8fafc}
+.pdf-opt.correct{background:#ecfdf5;border-color:#10b981;color:#065f46;font-weight:700}
+.pdf-opt-en{direction:ltr;text-align:left;unicode-bidi:isolate;flex:1;font-size:20px!important;line-height:1.32!important}
+.pdf-opt-ar{direction:rtl;text-align:right;unicode-bidi:isolate;flex:1;color:#475569;font-size:16px!important;line-height:1.38!important}
+.pdf-opt.correct .pdf-opt-ar{color:#065f46}
+.pdf-explain{margin-top:5px!important;padding:5px 8px!important;background:#fffbeb;border:1px solid #fde68a;border-radius:5px;font-size:16px!important;color:#78350f;direction:rtl;text-align:right;line-height:1.38!important}
+.pdf-page-footer{margin-top:8px!important;padding-top:5px!important;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;font-size:13px!important;color:#64748b}
+.pdf-key-title{font-size:18px!important;font-weight:800;color:#1e293b;margin:4px 0 8px;border-bottom:2px solid #375470;padding-bottom:4px}
+.pdf-key-grid{display:grid;grid-template-columns:repeat(6,1fr)!important;gap:6px!important;direction:ltr}
+.pdf-key-item{border:1px solid #cbd5e1;border-radius:5px;padding:5px 6px!important;font-size:16px!important;background:#f8fafc;text-align:center;font-weight:700;color:#0f172a}
+.pdf-print-page{width:1400px;background:#fff}
+@media(max-width:480px){body{padding:8px 6px}.app{max-width:100%}.top-header h1{font-size:1.5rem}.card{padding:12px 10px}.action-icon{padding:4px 8px;min-width:44px}.action-icon .icon{font-size:1.2rem}.q-en{font-size:.92rem}.q-ar{font-size:.82rem}.option{padding:8px 10px}.big-btn{font-size:.85rem;padding:10px}.score-circle{width:100px;height:100px}.score-circle::before{width:75px;height:75px}.score-circle .pct{font-size:1.5rem}.progress-ring{width:56px;height:56px}.progress-ring svg{width:56px;height:56px}}
+@media print{
+  @page{size:A4 portrait;margin:5mm}
+  body{background:#fff!important;color:#1e293b!important;padding:0!important;display:block!important}
+  .app,.pdf-modal-backdrop,#speech-hint{display:none!important}
+  #print-area{display:block!important;width:100%}
+  .pdf-print-page{width:1400px!important;zoom:0.53;break-after:page;page-break-after:always;break-inside:avoid;page-break-inside:avoid}
+  .pdf-print-page:last-child{break-after:auto;page-break-after:auto}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="top-header">
+  <h1>استعِن باللَّهِ ولا تعجِزْ️</h1>
+  <div class="sub">Foundations of Health &amp; Illness — Health &amp; Behaviour</div>
+  <div class="creator"><i class="fas fa-user-nurse"></i> Created by <span class="name">MR. YASSIN THARWAT</span></div>
+</div>
+<div class="theme-toggle-wrap">
+  <div class="theme-toggle" id="themeToggle">
+    <button data-theme="dark" onclick="setTheme('dark')"><i class="fas fa-moon"></i></button>
+    <button class="active" data-theme="light" onclick="setTheme('light')"><i class="fas fa-sun"></i></button>
+  </div>
+</div>
+
+<div id="main-screen">
+<div class="card">
+  <div class="card-title"><i class="fas fa-sliders-h"></i> الإجراءات</div>
+  <div class="action-icons">
+    <div class="action-icon active" data-target="modeOptions" onclick="toggleOptions('modeOptions')"><span class="icon">🎯</span><span class="label">المذاكرة</span></div>
+    <div class="action-icon" data-target="orderOptions" onclick="toggleOptions('orderOptions')"><span class="icon">🔀</span><span class="label">الترتيب</span></div>
+    <div class="action-icon" data-target="langOptions" onclick="toggleOptions('langOptions')"><span class="icon">🌐</span><span class="label">اللغة</span></div>
+    <div class="action-icon" data-target="timerOptions" onclick="toggleOptions('timerOptions')"><span class="icon">⏱️</span><span class="label">المؤقت</span></div>
+  </div>
+  <div id="modeOptions" class="sub-options show"><button class="action-btn active" data-mode="practice" onclick="selectMode('practice')">تدريب</button><button class="action-btn" data-mode="test" onclick="selectMode('test')">اختبار</button></div>
+  <div id="orderOptions" class="sub-options"><button class="action-btn active" data-order="device" onclick="selectOrder('device')">بالترتيب</button><button class="action-btn" data-order="random" onclick="selectOrder('random')">عشوائي</button></div>
+  <div id="langOptions" class="sub-options"><button class="action-btn active" data-translate="yes" onclick="selectTranslate('yes')">ترجمة</button><button class="action-btn" data-translate="no" onclick="selectTranslate('no')">EN</button></div>
+  <div id="timerOptions" class="sub-options"><button class="action-btn active" data-timer="0" onclick="selectTimer(0)">تثبيت</button><button class="action-btn" data-timer="5" onclick="selectTimer(5)">5s</button><button class="action-btn" data-timer="10" onclick="selectTimer(10)">10s</button></div>
+</div>
+
+<div class="card">
+  <div class="card-title">
+    <span><i class="fas fa-layer-group"></i> المحاضرات المختارة</span>
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+      <button class="select-all-btn" id="expandAllBtn" type="button" onclick="toggleExpandAll()">فتح الكل</button>
+      <button class="pdf-all-btn" id="pdfSelectedBtn" type="button" onclick="openPdfModalForSelected()"><i class="fas fa-file-pdf"></i> PDF المحدد</button>
+      <button class="select-all-btn" id="selectAllBtn" type="button" onclick="toggleAllSections()">إلغاء الكل</button>
+    </div>
+  </div>
+  <div id="section-list" class="section-list"></div>
+  <div id="section-explanation">
+    <div class="explain-header">
+      <h3 id="explain-title"></h3>
+      <div class="explain-controls">
+        <button class="lang-btn active" data-lang="ar" onclick="setExplainLang('ar')">🇪🇬 عربي</button>
+        <button class="lang-btn" data-lang="en" onclick="setExplainLang('en')">🇬🇧 English</button>
+        <button class="close-explain" onclick="closeExplanation()"><i class="fas fa-times"></i></button>
+      </div>
+    </div>
+    <div id="explain-text" class="ar"></div>
+  </div>
+</div>
+
+<button class="big-btn" onclick="startQuiz()"><i class="fas fa-play"></i> ابدأ المذاكرة</button>
+
+<div class="card" id="progressCard">
+  <div class="card-title"><i class="fas fa-chart-line"></i> تقدمك</div>
+  <div class="progress-stats">
+    <div class="progress-ring">
+      <svg viewBox="0 0 70 70"><circle class="bg" cx="35" cy="35" r="28"/><circle class="fg" id="progressCircle" cx="35" cy="35" r="28" stroke-dashoffset="176"/></svg>
+      <div class="center-text" id="progressPercent">0<small>%</small></div>
+    </div>
+    <div class="stats-row" style="flex:1;margin:0;">
+      <div class="stat"><div class="num" id="statAttempted">0</div><div class="lbl">تم حله</div></div>
+      <div class="stat"><div class="num" id="statCorrect">0</div><div class="lbl">صح</div></div>
+      <div class="stat"><div class="num" id="statWrong">0</div><div class="lbl">غلط</div></div>
+    </div>
+  </div>
+  <div class="weak-link" id="weakLink" onclick="startWeakSectionQuiz()"><i class="fas fa-lightbulb"></i> أضعف نقطة: <span id="weakSectionName">-</span> (<span id="weakSectionRate">0%</span>)</div>
+  <div class="action-row-bottom">
+    <button class="big-btn warn" onclick="reviewMistakes()"><i class="fas fa-undo-alt"></i> راجع أخطائي</button>
+    <button class="big-btn secondary" onclick="resetProgress()"><i class="fas fa-trash-alt"></i> تصفير</button>
+  </div>
+</div>
+</div>
+
+<div id="screen-quiz">
+  <div class="quiz-meta">
+    <span id="quiz-position"><i class="fas fa-question-circle"></i> 1 / 10</span>
+    <span id="timer-badge" class="hidden"><i class="fas fa-hourglass-half"></i> 30</span>
+    <span id="quiz-score"><i class="fas fa-check-circle" style="color:var(--success);"></i> 0 <i class="fas fa-times-circle" style="color:var(--danger);margin-right:6px;"></i> 0</span>
+  </div>
+  <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+
+  <div id="quiz-part-nav" class="quiz-part-nav hidden">
+    <button type="button" class="part-nav-btn" id="btn-prev-part"><i class="fas fa-chevron-right"></i> اللي قبله</button>
+    <select id="quiz-part-select" class="part-select"></select>
+    <button type="button" class="part-nav-btn" id="btn-next-part">اللي بعده <i class="fas fa-chevron-left"></i></button>
+  </div>
+
+  <div id="questions-grid-container">
+    <div class="grid-title">
+      <span><i class="fas fa-th"></i> انتقل مباشرة لأي سؤال:</span>
+      <span style="font-size:0.65rem;color:var(--muted);"><span style="color:var(--success);">صح</span> | <span style="color:var(--danger);">غلط</span></span>
+    </div>
+    <div class="q-grid-scroll" id="q-grid-buttons"></div>
+  </div>
+
+  <div class="card">
+    <div class="q-header">
+      <div class="q-tag" id="q-section-tag"><i class="fas fa-tag"></i> المحاضرة</div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <button class="grid-toggle-btn" id="btn-toggle-trans" onclick="toggleQuizTranslation()"><i class="fas fa-language"></i> ترجمة</button>
+        <button class="grid-toggle-btn" id="btn-toggle-grid" onclick="toggleQuestionsGrid()"><i class="fas fa-th-large"></i> شبكة الأسئلة</button>
+      </div>
+    </div>
+    <div class="q-en" id="q-en"></div>
+    <div class="q-ar" id="q-ar"></div>
+    <div class="options" id="options"></div>
+    <div id="feedback" class="feedback-box hidden"></div>
+    <div class="nav-row">
+      <button class="big-btn secondary" id="btn-quit" onclick="quitQuiz()" style="flex:0 0 60px;"><i class="fas fa-sign-out-alt"></i></button>
+      <button class="big-btn secondary" id="btn-prev" onclick="previousQuestion()" disabled><i class="fas fa-arrow-right"></i></button>
+      <button class="big-btn" id="btn-next" onclick="nextQuestion()" disabled><i class="fas fa-arrow-left"></i> التالي</button>
+    </div>
+  </div>
+</div>
+
+<div id="screen-results">
+  <div class="card" style="text-align:center;">
+    <div class="card-title" style="border:none;text-align:center;padding:0;"><i class="fas fa-trophy" style="color:var(--accent);"></i> نتيجتك</div>
+    <div class="score-circle" id="score-circle" style="--pct:0;"><div class="pct" id="result-pct">0%</div><div class="lbl">النسبة</div></div>
+    <div class="stats-row">
+      <div class="stat"><div class="num" id="res-total">0</div><div class="lbl">إجمالي</div></div>
+      <div class="stat"><div class="num" id="res-correct" style="color:var(--success);">0</div><div class="lbl">صح</div></div>
+      <div class="stat"><div class="num" id="res-wrong" style="color:var(--danger);">0</div><div class="lbl">غلط</div></div>
+    </div>
+    <button class="big-btn" onclick="goHome()"><i class="fas fa-home"></i> الرئيسية</button>
+    <button class="big-btn warn hidden" id="btn-show-mistakes" onclick="showMistakesList()"><i class="fas fa-list-ul"></i> الأخطاء</button>
+  </div>
+  <div id="mistakes-list-wrap" class="card hidden">
+    <div class="card-title"><i class="fas fa-exclamation-triangle" style="color:var(--danger);"></i> أخطائك</div>
+    <div id="mistakes-list"></div>
+  </div>
+</div>
+
+<div id="speech-hint" class="speech-hint"><i class="fas fa-volume-up"></i> جارٍ النطق...</div>
+<footer>Created by <span class="name">MR. YASSIN THARWAT</span></footer>
+</div>
+
+<div class="pdf-modal-backdrop" id="pdfModal" onclick="if(event.target===this)closePdfModal()">
+  <div class="pdf-modal">
+    <div class="pdf-modal-header">
+      <div class="pdf-modal-title"><i class="fas fa-file-pdf"></i> تحميل الأسئلة PDF</div>
+      <button class="pdf-modal-close" type="button" onclick="closePdfModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="pdf-modal-sub" id="pdfModalTargetInfo"></div>
+    <div class="pdf-opt-group">
+      <span class="pdf-opt-label">اختر نمط الملف:</span>
+      <div class="pdf-radio-list">
+        <label class="pdf-radio-item"><input type="radio" name="pdfAnswerMode" value="solved" checked /><span>بنك أسئلة محلول (بالإجابات الصح والشرح)</span></label>
+        <label class="pdf-radio-item"><input type="radio" name="pdfAnswerMode" value="exam_key" /><span>ورقة امتحان + مفتاح إجابة في نهاية الملف</span></label>
+        <label class="pdf-radio-item"><input type="radio" name="pdfAnswerMode" value="exam_only" /><span>ورقة امتحان فقط (بدون إجابات)</span></label>
+      </div>
+    </div>
+    <div class="pdf-opt-group">
+      <label class="pdf-check-row"><input type="checkbox" id="pdfIncludeArabic" checked /><span>تضمين الترجمة للأسئلة والاختيارات</span></label>
+    </div>
+    <div class="pdf-progress-wrap" id="pdfProgressWrap">
+      <div class="pdf-progress-text" id="pdfProgressText">جارٍ تجهيز ملف PDF...</div>
+      <div class="pdf-progress-track"><div class="pdf-progress-fill" id="pdfProgressFill"></div></div>
+    </div>
+    <div class="pdf-actions">
+      <button class="big-btn danger" id="btnDirectPdf" type="button" onclick="generateDirectPdf()"><i class="fas fa-download"></i> تحميل ملف PDF مباشر</button>
+      <button class="big-btn secondary" id="btnPrintPdf" type="button" onclick="printAsPdf()"><i class="fas fa-print"></i> حفظ / طباعة عبر المتصفح (نصي)</button>
+      <button class="big-btn warn hidden" id="btnCancelPdf" type="button" onclick="cancelPdfGeneration()"><i class="fas fa-stop-circle"></i> إلغاء التحميل</button>
+    </div>
+  </div>
+</div>
+<div id="print-area"></div>
+
+<script>
+var L_PFX=["A) ","B) ","C) ","D) "];
+function M(en,ar,opts,optsAr,c,ex){
+  return{
+    en:en,ar:ar,_transDone:true,
+    options:opts.map(function(t,i){return{en:L_PFX[i]+t,ar:(optsAr&&optsAr[i])?optsAr[i]:"",correct:i===c}}),
+    explain_ar:ex
+  };
+}
+function T(en,ar,tr,ex){
+  return{
+    en:en,ar:ar,_transDone:true,
+    options:[{en:"True",ar:"صح",correct:!!tr},{en:"False",ar:"غلط",correct:!tr}],
+    explain_ar:ex||(tr?"صح.":"غلط.")
+  };
+}
+
+const QUESTION_BANK=[
+  {
+    name:"المحاضرة 2: أسئلة الاختيارات (MCQ)",
+    nameEn:"Part A — Multiple Choice Questions",
+    originalName:"المحاضرة 2: أسئلة الاختيارات (MCQ)",
+    lectureIdx:0,lectureShort:"المحاضرة 2",
+    questions:[
+      M("Mind is best defined as:","أفضل تعريف للعقل (Mind) هو:",["The sum total of various mental processes such as thinking, knowing, feeling, reasoning, judging and remembering","A separate organ located in the brain","The physical structure of the nervous system","A fixed set of inherited reflexes"],["مجموع العمليات العقلية المختلفة زي التفكير والمعرفة والشعور والاستدلال والحكم والتذكر","عضو منفصل موجود في المخ","التركيب المادي للجهاز العصبي","مجموعة ثابتة من ردود الفعل الموروثة"],0,"العقل (Mind) هو مجموع العمليات العقلية المختلفة زي التفكير والمعرفة والشعور والاستدلال والملاحظة والحكم والتذكر."),
+      M("Regarding the body-mind relationship, the mind is regarded as:","بخصوص العلاقة بين الجسم والعقل، العقل بيُعتبر:",["Completely independent from the body","A function of the body that does not exist apart from it and grows as the body grows","Unchanged throughout life","Less complex as a person grows older"],["مستقل تماماً عن الجسم","وظيفة من وظائف الجسم ومش موجود بعيد عنه وبينمو مع نمو الجسم","ثابت مبيتغيرش طول العمر","أقل تعقيداً كل ما الإنسان يكبر في السن"],1,"العقل وظيفة من وظائف الجسم ومبيوجدش بعيد عنه، وبينمو مع نمو الجسم ويبقى أكثر تعقيداً مع التقدم في السن."),
+      M("Which of the following is one of the physical aspects influencing mental function?","أنهي من دول يُعتبر واحد من الجوانب الجسدية اللي بتأثر على الوظيفة العقلية؟",["Sense organs","Skeleton","Teeth","Hair and nails"],["أعضاء الحس","الهيكل العظمي","الأسنان","الشعر والأظافر"],0,"الجوانب الجسدية المؤثرة على الوظيفة العقلية: الأعضاء الحسية، العضلات، الغدد، والجهاز العصبي."),
+      M("Skin, eyes, ears and tongue are examples of:","الجلد والعين والودان واللسان أمثلة على:",["Ductless glands","Sense organs, which are receptors providing knowledge of the world and surroundings","Smooth muscles","Brain lobes"],["الغدد الصماء","أعضاء الحس، وهي مستقبلات بتوفر معرفة بالعالم والبيئة المحيطة","العضلات الملساء","فصوص المخ"],1,"الأعضاء الحسية مستقبلات بتدينا معرفة عن العالم من حولينا، ولكل عضو حسي وظيفة مميزة."),
+      M("For patients who need rest and sedative influences, the ward should have:","للمرضى اللي محتاجين راحة وتهدئة، العنبر المفروض يكون فيه:",["Warm, bright colors and strong light","Loud music","Flowers and dull colors","Strong food odors"],["ألوان دافية مشرقة ونور قوي","مزيكا عالية","ورود وألوان هادية مريحة","روايح أكل قوية"],2,"المرضى المحتاجين راحة وتهدئة: ورود وألوان هادية. أما المحتاجين تحفيز وتشجيع فبنوفرلهم ألوان دافية وزاهية وإضاءة."),
+      M("For patients who need stimulation and encouragement, the nurse should provide:","للمرضى اللي محتاجين تحفيز وتشجيع، الممرضة المفروض توفر:",["Dull colors and dim light","Warm, bright colors and light","Complete silence only","Wrinkled beds"],["ألوان هادية ونور خافت","ألوان دافية مشرقة وإضاءة","هدوء تام وبس","ملايات سرير مكرمشة"],1,"التحفيز بيتم بألوان دافية زاهية وضوء، عكس المرضى المحتاجين للراحة."),
+      M("Skeletal muscles are responsible for:","العضلات الهيكلية مسؤولة عن:",["Overt movements such as walking, running, gesturing and handling objects","Breathing and circulation","Digestion and excretion","Regulation of metabolism"],["الحركات الظاهرة زي المشي والجري والإشارات ومسك الأشياء","التنفس والدورة الدموية","الهضم والإخراج","تنظيم التمثيل الغذائي"],0,"العضلات الهيكلية بتعمل الحركات الظاهرة. أما العضلات الملساء فللعمليات الحيوية."),
+      M("Smooth muscles provide movements for:","العضلات الملساء بتوفر حركة لـ:",["Walking and running","Vital processes such as breathing, excretion, circulation and digestion","Throwing objects","Gesturing"],["المشي والجري","العمليات الحيوية زي التنفس والإخراج والدورة الدموية والهضم","رمي الأشياء","عمل الإشارات بالإيد"],1,"العضلات الملساء بتتحكم في العمليات الحيوية: التنفس والإخراج والدورة الدموية والهضم."),
+      M("Salivary, gastric and sweat glands are examples of:","الغدد اللعابية والمعدية والعرقية أمثلة على:",["Ductless glands","Endocrine glands only","Pituitary glands","Duct glands"],["الغدد الصماء","الغدد الصماء وبس","الغدة النخامية","الغدد القنوية (Duct glands)"],3,"الغدد القنوية (Duct glands) زي اللعابية والمعدية والعرقية، وبتفرز دموع ويوريا وعصارات معدة وعرق."),
+      M("Under the influence of emotions, which of the following happens?","تحت تأثير الانفعالات، أنهي من دول بيحصل؟",["Sweat glands become overactive in anger and fear, while salivary glands become underactive in fear","Sweat glands become underactive in anger","Salivary glands become overactive in fear","Gastric glands stop working permanently"],["الغدد العرقية بتنشط زيادة في الغضب والخوف، بينما اللعابية بيقل نشاطها في الخوف","الغدد العرقية بيقل نشاطها في الغضب","الغدد اللعابية بتنشط زيادة في الخوف","الغدد المعدية بتقف عن الشغل نهائياً"],0,"الغدد العرقية بتنشط زيادة في الغضب والخوف، والغدد اللعابية بتقل نشاطها في الخوف."),
+      M("Hypothyroidism is associated with:","قصور الغدة الدرقية (Hypothyroidism) مرتبط بـ:",["Excitement and insomnia","Mental retardation and dullness","Lack of interest and lethargy","High sensitivity to criticism"],["الإثارة والأرق","التخلف العقلي والبلادة الذهنية","فقدان الاهتمام والخمول","حساسية عالية للنقد"],1,"قصور الغدة الدرقية بيسبب تخلف عقلي وبلادة."),
+      M("Excitement, nervousness, hyperactivity and insomnia are associated with:","الإثارة والعصبية وفرط الحركة والأرق مرتبطين بـ:",["Hypothyroidism","Hypoparathyroidism","Hyperthyroidism","Hyperparathyroidism"],["قصور الغدة الدرقية","قصور جارات الدرقية","فرط نشاط الغدة الدرقية (Hyperthyroidism)","فرط نشاط جارات الدرقية"],2,"فرط نشاط الغدة الدرقية بيسبب إثارة وعصبية وفرط حركة وأرق."),
+      M("High sensitivity to criticism and distractibility are associated with:","الحساسية العالية للنقد وتشتت الانتباه مرتبطين بـ:",["Hyperparathyroidism","Hyperthyroidism","Hypothyroidism","Hypoparathyroidism"],["فرط نشاط جارات الدرقية","فرط نشاط الغدة الدرقية","قصور الغدة الدرقية","قصور جارات الدرقية (Hypoparathyroidism)"],3,"قصور جارات الدرقية (Hypoparathyroidism) بيسبب حساسية عالية للنقد وتشتت الانتباه."),
+      M("Lack of interest and lethargy are associated with:","فقدان الاهتمام والخمول (Lethargy) مرتبطين بـ:",["Hyperparathyroidism","Hypoparathyroidism","Hyperthyroidism","Hypothyroidism"],["فرط نشاط جارات الدرقية (Hyperparathyroidism)","قصور جارات الدرقية","فرط نشاط الغدة الدرقية","قصور الغدة الدرقية"],0,"فرط نشاط جارات الدرقية بيسبب فقدان الاهتمام والخمول."),
+      M("The central nervous system (CNS) consists of:","الجهاز العصبي المركزي (CNS) بيتكون من:",["The brain and cranial nerves only","The spinal cord and peripheral nerves","The sense organs and muscles","The brain and spinal cord"],["المخ والأعصاب المخية وبس","الحبل الشوكي والأعصاب الطرفية","أعضاء الحس والعضلات","المخ والحبل الشوكي"],3,"الجهاز العصبي المركزي بيتكون من المخ والحبل الشوكي."),
+      M("The two brain hemispheres are separated by a deep groove called the:","نصفي المخ مفصولين عن بعض بشق عميق اسمه:",["Corpus callosum","Cortex","Synapse","Cerebellum"],["الجسم الثفني (Corpus callosum)","القشرة (Cortex)","المشبك العصبي (Synapse)","المخيخ (Cerebellum)"],0,"المخ مكوّن من نصفين مفصولين بالـ corpus callosum، وغلافه الخارجي هو القشرة (cortex)."),
+      M("In most people, the left hemisphere is dominant and controls:","في معظم الناس، النصف الأيسر من المخ هو السائد وبيتحكم في:",["Affect, behavior and perceptual functions","Balance and muscle tone","Speech, rationality and logic","Vision only"],["العاطفة والسلوك والوظائف الإدراكية","التوازن وتوتر العضلات","الكلام والعقلانية والمنطق","الرؤية وبس"],2,"النصف الأيسر مسيطر عند معظم الناس وبيتحكم في الكلام والعقلانية والمنطق، والأيمن مرتبط بالعاطفة والسلوك والوظائف الإدراكية."),
+      M("Which lobe controls voluntary body movement, speaking, thinking, judgment and emotional experience?","أنهي فص بيتحكم في حركة الجسم الإرادية والكلام والتفكير والحكم والخبرة الانفعالية؟",["Parietal lobe","Temporal lobe","Occipital lobe","Frontal lobe"],["الفص الجداري","الفص الصدغي","الفص القذالي","الفص الجبهي (Frontal lobe)"],3,"الفص الجبهي (Frontal): الحركة الإرادية والكلام والتفكير والحكم والخبرات الانفعالية."),
+      M("Which lobe controls perception and interpretation of touch, pain, taste and body position?","أنهي فص بيتحكم في إدراك وتفسير اللمس والألم والتذوق ووضع الجسم؟",["Frontal lobe","Occipital lobe","Parietal lobe","Temporal lobe"],["الفص الجبهي","الفص القذالي","الفص الجداري (Parietal lobe)","الفص الصدغي"],2,"الفص الجداري (Parietal): الإدراك وتفسير المعلومات الحسية (لمس، ألم، تذوق، وضع الجسم) وتفسير اللغة."),
+      M("Auditory functions, short-term memory and sense of smell are concerned with the:","وظائف السمع والذاكرة قصيرة المدى وحاسة الشم مرتبطة بـ:",["Parietal lobe","Frontal lobe","Occipital lobe","Temporal lobe"],["الفص الجداري","الفص الجبهي","الفص القذالي","الفص الصدغي (Temporal lobe)"],3,"الفص الصدغي (Temporal): السمع والذاكرة قصيرة المدى والشم والتعبير عن الانفعالات."),
+      M("The primary area of visual reception and interpretation is the:","المنطقة الأساسية لاستقبال وتفسير الرؤية هي:",["Occipital lobe","Temporal lobe","Frontal lobe","Parietal lobe"],["الفص القذالي (Occipital lobe)","الفص الصدغي","الفص الجبهي","الفص الجداري"],0,"الفص القذالي (Occipital) هو المنطقة الأساسية لاستقبال وتفسير الرؤية."),
+      M("Which part of the hindbrain regulates heartbeat, breathing, swallowing and digestion?","أنهي جزء من المخ الخلفي بينظم ضربات القلب والتنفس والبلع والهضم؟",["Cerebellum","Pons","Medulla oblongata","Thalamus"],["المخيخ","الجسر","النخاع المستطيل (Medulla oblongata)","المهاد"],2,"النخاع المستطيل (Medulla) بينظم ضربات القلب والتنفس والبلع والهضم."),
+      M("Body coordination, balance and muscle tone are controlled by the:","تناسق الجسم والتوازن وتوتر العضلات بيتحكم فيهم:",["Pons","Cerebellum","Medulla oblongata","Hippocampus"],["الجسر","المخيخ (Cerebellum)","النخاع المستطيل","الحصين"],1,"المخيخ (Cerebellum) بيتحكم في التناسق والتوازن وشد العضلات، وتلفه بيسبب حركات متقطعة."),
+      M("The Reticular Activating System (RAS) in the midbrain is essential for regulating:","الجهاز الشبكي المنشط (RAS) في المخ الأوسط ضروري لتنظيم:",["Memory formation","Water balance","Visual perception","Consciousness (sleep, wakefulness, arousal and attention)"],["تكوين الذاكرة","توازن الماء","الإدراك البصري","الوعي (النوم واليقظة والاستثارة والانتباه)"],3,"الـ RAS في المخ الأوسط ضروري لتنظيم الوعي: النوم واليقظة والاستثارة والانتباه، ومعاه التحكم في حركة العين."),
+      M("The forebrain comprises:","المخ الأمامي (Forebrain) بيضم:",["The limbic system: hippocampus, amygdala, hypothalamus, septum and thalamus","Medulla, pons and cerebellum","Frontal, parietal, temporal and occipital lobes only","Spinal cord and neurons"],["الجهاز الحوفي/الطرفي: الحصين واللوزة وتحت المهاد والحاجز والمهاد","النخاع المستطيل والجسر والمخيخ","الفصوص الجبهي والجداري والصدغي والقذالي وبس","الحبل الشوكي والخلايا العصبية"],0,"المخ الأمامي بيشمل الجهاز الطرفي (Limbic system) بمكوناته الخمسة."),
+      M("Which limbic structure plays an essential role in memory formation?","أنهي تركيب في الجهاز الحوفي بيلعب دور أساسي في تكوين الذاكرة؟",["Amygdala","Septum","Hypothalamus","Hippocampus"],["اللوزة","الحاجز","تحت المهاد","الحصين (Hippocampus)"],3,"الحُصين (Hippocampus) أساسي في تكوين الذاكرة."),
+      M("Which limbic structure, located below the hippocampus, plays a role in anger and aggression?","أنهي تركيب في الجهاز الحوفي، موجود تحت الحصين، وبيلعب دور في الغضب والعدوانية؟",["Thalamus","Hypothalamus","Amygdala","Pons"],["المهاد","تحت المهاد","اللوزة (Amygdala)","الجسر"],2,"اللوزة (Amygdala) تحت الحصين وليها دور في الغضب والعدوانية."),
+      M("Which structure regulates water balance, temperature, eating, sleeping, the endocrine system and sexual motivation?","أنهي تركيب بينظم توازن الماء والحرارة والأكل والنوم والغدد الصماء والدافع الجنسي؟",["Thalamus","Hypothalamus","Septum","Hippocampus"],["المهاد","تحت المهاد (Hypothalamus)","الحاجز","الحصين"],1,"تحت المهاد (Hypothalamus) بينظم توازن الماء والحرارة والأكل والنوم والغدد الصماء والدافع الجنسي."),
+      M("The thalamus:","المهاد (Thalamus):",["Regulates heartbeat and breathing","Controls body coordination","Is the primary visual area","Relays sensory information to the cerebral cortex and is involved with emotions and mood"],["بينظم ضربات القلب والتنفس","بيتحكم في تناسق الجسم","هو منطقة الرؤية الأساسية","بينقل المعلومات الحسية للقشرة المخية ومرتبط بالانفعالات والمزاج"],3,"المهاد (Thalamus) بينقل المعلومات الحسية للقشرة المخية وله علاقة بالانفعالات والمزاج."),
+      M("The spinal cord:","الحبل الشوكي (Spinal cord):",["Produces hormones","Controls only the sense of smell","Collects information from the PNS and transmits it to the brain, and relays information back from the brain","Is located inside the cerebral cortex"],["بيفرز هرمونات","بيتحكم في حاسة الشم وبس","بيجمع المعلومات من الجهاز العصبي الطرفي وينقلها للمخ، وبيرجع المعلومات من المخ","موجود جوه القشرة المخية"],2,"الحبل الشوكي بيجمع المعلومات من الجهاز العصبي الطرفي وينقلها للمخ، وبيرجع المعلومات من المخ."),
+      M("Which part of the neuron transmits impulses toward the cell body?","أنهي جزء من الخلية العصبية بينقل النبضات ناحية جسم الخلية؟",["Axon","Dendrites","Nucleus","Synapse"],["المحور","الزوائد الشجيرية (Dendrites)","النواة","المشبك"],1,"الزوائد الشجرية (Dendrites) بتنقل النبضات ناحية جسم الخلية، والمحور (Axon) بينقلها بعيداً عنه."),
+      M("The junction between two neurons is called a:","نقطة الالتقاء بين خليتين عصبيتين اسمها:",["Axon","Dendrite","Synapse","Cell body"],["المحور","الزائدة الشجيرية","المشبك العصبي (Synapse)","جسم الخلية"],2,"نقطة التقاء عصبونين اسمها المشبك العصبي (Synapse)."),
+      M("Which neurotransmitter was the first chemical identified and proven as a neurotransmitter?","أنهي ناقل عصبي كان أول مادة كيميائية تم تحديدها وإثبات إنها ناقل عصبي؟",["Dopamine","Serotonin","Norepinephrine","Acetylcholine"],["الدوبامين","السيروتونين","النورابينفرين","الأسيتيل كولين (Acetylcholine)"],3,"الأسيتيل كولين أول مادة اتحددت واتثبت إنها ناقل عصبي، وله دور في النوم والاستثارة والألم والحركة والذاكرة."),
+      M("Which neurotransmitter is associated with the fight-or-flight syndrome in response to stress?","أنهي ناقل عصبي مرتبط بمتلازمة القتال أو الهروب (Fight-or-flight) في الاستجابة للضغط؟",["Acetylcholine","Serotonin","Norepinephrine","Dopamine"],["الأسيتيل كولين","السيروتونين","النورإبينفرين (Norepinephrine)","الدوبامين"],2,"النورإبينفرين مرتبط بمتلازمة القتال أو الهروب في الاستجابة للضغط، وله دور في المزاج والإدراك."),
+      M("Which neurotransmitter is involved in regulation of movements, coordination, emotions and voluntary decision-making?","أنهي ناقل عصبي بيشارك في تنظيم الحركات والتناسق والانفعالات واتخاذ القرار الإرادي؟",["Dopamine","Serotonin","Acetylcholine","Norepinephrine"],["الدوبامين (Dopamine)","السيروتونين","الأسيتيل كولين","النورإبينفرين"],0,"الدوبامين بينظم الحركة والتناسق والانفعالات والقدرة على اتخاذ القرار الإرادي."),
+      M("Which neurotransmitter may play a role in sleep, appetite, mood, aggression and pain perception?","أنهي ناقل عصبي ممكن يلعب دور في النوم والشهية والمزاج والعدوانية وإدراك الألم؟",["Dopamine","Serotonin","Norepinephrine","Acetylcholine"],["الدوبامين","السيروتونين (Serotonin)","النورإبينفرين","الأسيتيل كولين"],1,"السيروتونين ممكن يكون له دور في النوم واليقظة والشهية والمزاج والعدوانية وإدراك الألم.")
+    ]
+  },
+  {
+    name:"المحاضرة 2: أسئلة صح وغلط (True / False)",
+    nameEn:"Part B — True or False",
+    originalName:"المحاضرة 2: أسئلة صح وغلط (True / False)",
+    lectureIdx:0,lectureShort:"المحاضرة 2",
+    questions:[
+      T("Hypothyroidism causes mental retardation and dullness.","قصور الغدة الدرقية بيسبب تخلف عقلي وبلادة.",1,"صح — بينما فرط النشاط بيسبب إثارة وأرق."),
+      T("The amygdala regulates water balance, temperature and eating.","اللوزة (Amygdala) بتنظم توازن الماء والحرارة والأكل.",0,"غلط — ده تحت المهاد (Hypothalamus)؛ اللوزة للغضب والعدوانية."),
+      T("The right hemisphere is dominant in most people and controls speech and logic.","النصف الأيمن هو السائد في معظم الناس وبيتحكم في الكلام والمنطق.",0,"غلط — الأيسر هو المسيطر عند معظم الناس وبيتحكم في الكلام والمنطق."),
+      T("In fear, salivary glands become overactive.","في الخوف، الغدد اللعابية بتنشط بزيادة.",0,"غلط — الغدد اللعابية بتقل نشاطها في الخوف، أما العرقية فبتزيد."),
+      T("Dendrites transmit impulses toward the cell body, while the axon transmits impulses away from it.","الزوائد الشجيرية بتنقل النبضات ناحية جسم الخلية، بينما المحور بينقلها بعيداً عنه.",1,"صح — وبينهم الـ synapse."),
+      T("The mind is independent of the body and does not change as the body grows.","العقل مستقل عن الجسم ومش بيتغير مع نمو الجسم.",0,"غلط — العقل بينمو مع نمو الجسم ومبيوجدش بعيد عنه."),
+      T("The cerebellum regulates heartbeat, breathing and swallowing.","المخيخ بينظم ضربات القلب والتنفس والبلع.",0,"غلط — دي وظيفة النخاع المستطيل؛ المخيخ للتناسق والتوازن."),
+      T("The occipital lobe is the primary area of visual reception and interpretation.","الفص القذالي هو المنطقة الأساسية لاستقبال وتفسير الرؤية.",1,"صح — الفص القذالي للرؤية."),
+      T("Smooth muscles provide overt movements such as walking and running.","العضلات الملساء بتعمل الحركات الظاهرة زي المشي والجري.",0,"غلط — دي العضلات الهيكلية؛ الملساء للعمليات الحيوية زي التنفس والهضم."),
+      T("Sweat glands become overactive in anger and fear.","الغدد العرقية بتنشط زيادة في الغضب والخوف.",1,"صح — الغدد القنوية بتتأثر بالانفعالات."),
+      T("Imbalance of ductless glands has no effect on mental and emotional stability.","اختلال توازن الغدد الصماء ملوش تأثير على الاستقرار العقلي والانفعالي.",0,"غلط — زيادة أو نقص نشاطها بيسبب عدم استقرار عقلي وانفعالي."),
+      T("Acetylcholine is the neurotransmitter associated with the fight-or-flight syndrome.","الأسيتيل كولين هو الناقل العصبي المرتبط بمتلازمة القتال أو الهروب.",0,"غلط — ده النورإبينفرين؛ الأسيتيل كولين للنوم والاستثارة والذاكرة والحركة."),
+      T("Mind does not exist apart from the body and becomes more complex with advancing years.","العقل مش موجود منفصل عن الجسم وبيبقى أكثر تعقيداً مع التقدم في السن.",1,"صح — العقل وظيفة من وظائف الجسم وبيزداد تعقيداً مع السن."),
+      T("Skin, eyes, ears and tongue are examples of sense organs.","الجلد والعين والودان واللسان أمثلة على أعضاء الحس.",1,"صح — الأعضاء الحسية مستقبلات للعالم الخارجي."),
+      T("Hyperthyroidism leads to lethargy and dullness.","فرط نشاط الغدة الدرقية بيؤدي للخمول والبلادة.",0,"غلط — فرط الدرقية بيسبب إثارة وعصبية وفرط حركة وأرق."),
+      T("Skeletal muscles provide overt movements such as gesturing and handling objects.","العضلات الهيكلية بتعمل الحركات الظاهرة زي الإشارات ومسك الأشياء.",1,"صح — العضلات الهيكلية مسؤولة عن الحركات الظاهرة."),
+      T("The hippocampus plays an essential role in memory formation.","الحصين (Hippocampus) بيلعب دور أساسي في تكوين الذاكرة.",1,"صح — من مكونات الجهاز الطرفي."),
+      T("The central nervous system consists of the brain and spinal cord.","الجهاز العصبي المركزي بيتكون من المخ والحبل الشوكي.",1,"صح — الجهاز العصبي المركزي (CNS) = المخ + الحبل الشوكي.")
+    ]
+  },
+  {
+    name:"المحاضرة 3: أسئلة الاختيارات (MCQ)",
+    nameEn:"Part A — Multiple Choice Questions",
+    originalName:"المحاضرة 3: أسئلة الاختيارات (MCQ)",
+    lectureIdx:1,lectureShort:"المحاضرة 3",
+    questions:[
+      M("Factors that determine the likelihood of engaging in a particular behaviour are classified as:","العوامل اللي بتحدد احتمالية القيام بسلوك معين بتتصنف كـ:",["Physical factors only","Genetic and acquired factors only","Personal and professional factors","Internal factors and external factors"],["عوامل طبيعية وبس","عوامل وراثية ومكتسبة وبس","عوامل شخصية ومهنية","عوامل داخلية وعوامل خارجية"],3,"العوامل المحددة للسلوك بتتقسم لعوامل داخلية (زي المعرفة) وعوامل خارجية (زي الدعم الاجتماعي)."),
+      M("Which of the following is an INTERNAL factor?","أنهي من دول يُعتبر عامل داخلي (INTERNAL)؟",["Attitudes, beliefs and core values","Social support","Media","Societal laws and regulations"],["الاتجاهات والمعتقدات والقيم الأساسية","الدعم الاجتماعي","الإعلام","قوانين ولوائح المجتمع"],0,"العوامل الداخلية: المعرفة، الاتجاهات والمعتقدات والقيم، مهارات التكيف، الاستعداد النفسي، والفسيولوجيا."),
+      M("Which of the following is an EXTERNAL factor?","أنهي من دول يُعتبر عامل خارجي (EXTERNAL)؟",["Knowledge","Health care system","Life adaptation skills","Physiology"],["المعرفة","نظام الرعاية الصحية","مهارات التكيف مع الحياة","الفسيولوجيا"],1,"العوامل الخارجية: الدعم الاجتماعي، الإعلام، العوامل الاجتماعية الثقافية والاقتصادية والسياسية، البيولوجية، نظام الرعاية الصحية، الضغوط البيئية، والقوانين."),
+      M("Regarding knowledge, the lecture states that:","بخصوص المعرفة، المحاضرة بتقول إن:",["Information alone is always enough to change behaviour","Awareness of health risks has no value","Information alone does not necessarily exert much influence on refractory health-impairing habits","Knowledge only matters for older people"],["المعلومات لوحدها كافية دايماً لتغيير السلوك","الوعي بالمخاطر الصحية ملوش قيمة","المعلومات لوحدها مش بالضرورة تأثر كتير على العادات الصحية الضارة العنيدة","المعرفة مهمة لكبار السن وبس"],2,"الوعي والمعرفة شرط أساسي للتغيير، لكن المعلومات لوحدها مش دايماً بتأثر على العادات الصحية الضارة العنيدة."),
+      M("Success in changing behaviour requires skills as well as:","النجاح في تغيير السلوك بيحتاج مهارات وكمان:",["Avoiding any failed attempts","Complete dependence on others","Reducing effort after failure","Strong self-belief in one's capabilities"],["تجنب أي محاولات فاشلة","الاعتماد الكامل على الآخرين","تقليل المجهود بعد الفشل","ثقة قوية بالنفس في قدرات الشخص"],3,"النجاح محتاج مهارات وكمان ثقة قوية بالنفس في القدرة، وغالباً بيتحقق بمجهود متجدد بعد المحاولات الفاشلة."),
+      M("Effective self-regulation of behaviour:","التنظيم الذاتي الفعال للسلوك:",["Is achieved by an act of will alone","Does not require any skills","Requires certain life adaptation skills and is not achieved by an act of will alone","Depends on the media only"],["بيتحقق بقوة الإرادة وحدها","مش محتاج أي مهارات","بيحتاج مهارات معينة للتكيف مع الحياة ومش بيتحقق بقوة الإرادة لوحدها","بيعتمد على الإعلام وبس"],2,"التنظيم الذاتي الفعال للسلوك مش بيتحقق بقوة الإرادة وحدها، لكن محتاج مهارات تكيف."),
+      M("Perceived coping inefficacy increases vulnerability to:","الإحساس بعدم الكفاءة في التأقلم بيزوّد القابلية لـ:",["Stress and depression","Memory improvement","Increased motivation only","Better immune function"],["الضغط والاكتئاب","تحسين الذاكرة","زيادة الدافعية وبس","وظيفة مناعة أحسن"],0,"الإحساس بعدم الكفاءة في التأقلم بيزود قابلية الشخص للضغط والاكتئاب، والمزاج بيأثر في الدافعية وتوجيه الذات."),
+      M("Perceived coping inefficacy activates biochemical changes that can affect:","الإحساس بعدم الكفاءة في التأقلم بينشّط تغيرات كيميائية حيوية ممكن تأثر على:",["Only muscle strength","Only eyesight","Various facets of immune function","Nothing in the body"],["قوة العضلات وبس","النظر وبس","جوانب مختلفة من وظائف المناعة","ولا حاجة في الجسم"],2,"ده تحت عامل الفسيولوجيا: بيأثر على جوانب من وظائف المناعة، والمرضى اللي تشخيصهم أخطر عندهم دافعية أكبر للإقلاع."),
+      M("Which statement about social support is correct?","أنهي جملة عن الدعم الاجتماعي صح؟",["Social factors never affect personal change","Personal change occurs within a network of social influences that can aid, retard or undermine change","Social support only retards change","Social factors affect only knowledge"],["العوامل الاجتماعية عمرها ما بتأثر على التغيير الشخصي","التغيير الشخصي بيحصل جوه شبكة من التأثيرات الاجتماعية اللي ممكن تساعد أو تعطل أو تقوّض التغيير","الدعم الاجتماعي بيعطل التغيير وبس","العوامل الاجتماعية بتأثر على المعرفة وبس"],1,"الدعم الاجتماعي: التغيير الشخصي بيحصل جوه شبكة من التأثيرات الاجتماعية، وممكن تساعد أو تعطل أو تقوّض التغيير."),
+      M("Communications that inspire people's belief that they can alter their health habits and instruct them how to do so are provided by:","الرسائل اللي بتلهم الناس بالاعتقاد إنهم يقدروا يغيروا عاداتهم الصحية وتعلمهم إزاي يعملوا ده بتوفرها:",["Health care system","Societal laws","Media","Biologic factors"],["نظام الرعاية الصحية","قوانين المجتمع","وسائل الإعلام (Media)","العوامل البيولوجية"],2,"الإعلام: رسائل بتقوي الاعتقاد بالقدرة على تغيير العادات الصحية وتوضح الطريقة، فبتزود العزيمة."),
+      M("Cultural norms, economic resources and political decisions that shape the environment where health behaviours are learned belong to:","الأعراف الثقافية والموارد الاقتصادية والقرارات السياسية اللي بتشكل البيئة اللي بنتعلم فيها السلوكيات الصحية تبع:",["Socio-cultural, economic and political factors","Biologic factors","Life adaptation skills","Psychological disposition"],["العوامل الاجتماعية والثقافية والاقتصادية والسياسية","العوامل البيولوجية","مهارات التكيف مع الحياة","الاستعداد النفسي"],0,"العوامل الاجتماعية الثقافية والاقتصادية والسياسية بتشكل البيئة اللي بتتعلم فيها السلوكيات الصحية أو تتعزز أو تتقيد."),
+      M("Environmental settings and social systems that affect behaviour by affecting one's biological condition refer to:","البيئات المحيطة والنظم الاجتماعية اللي بتأثر على السلوك عن طريق التأثير على الحالة البيولوجية للشخص بتشير لـ:",["Societal laws","Media","Knowledge","Biologic factors"],["قوانين المجتمع","وسائل الإعلام","المعرفة","العوامل البيولوجية (Biologic factors)"],3,"العوامل البيولوجية: البيئة والنظم الاجتماعية بتأثر على الحالة البيولوجية، وبتتفاعل مع العمليات الفسيولوجية لتولد حالات مزاجية."),
+      M("The individual's attitude toward health care and accessibility to health services refer to:","اتجاه الفرد نحو الرعاية الصحية وسهولة الوصول للخدمات الصحية بيشيروا لـ:",["Environmental stressors","The health care system factor","Media","Social support"],["الضغوط البيئية","عامل نظام الرعاية الصحية","وسائل الإعلام","الدعم الاجتماعي"],1,"نظام الرعاية الصحية: اتجاه الفرد نحو الرعاية الصحية وإمكانية الوصول للخدمات."),
+      M("The physical design and furnishings of the workplace having long-term effects on employees' health is an example of:","التصميم المادي والأثاث في مكان العمل اللي ليه تأثيرات طويلة المدى على صحة الموظفين مثال على:",["Environmental stressors","Societal laws and regulations","Media","Social support"],["الضغوط البيئية (Environmental stressors)","قوانين ولوائح المجتمع","وسائل الإعلام","الدعم الاجتماعي"],0,"الضغوط البيئية: التصميم المادي وأثاث مكان العمل ليهم تأثيرات طويلة المدى على صحة العاملين."),
+      M("Government regulatory policies and systems of production, distribution and promotion belong to:","السياسات التنظيمية الحكومية ونظم الإنتاج والتوزيع والترويج تبع:",["Biologic factors","Media","Societal laws and regulations","Life adaptation skills"],["العوامل البيولوجية","وسائل الإعلام","قوانين ولوائح المجتمع","مهارات التكيف مع الحياة"],2,"القوانين المجتمعية: نظم الإنتاج والتوزيع والترويج مع سياسات الحكومة بتأثر في التعرض للبيئات والمنتجات والرسائل، وبالتالي في الاختيارات الصحية."),
+      M("Toxic waste released into water bodies and the atmosphere affecting communities is related to which physical factor?","النفايات السامة اللي بتترمي في المسطحات المائية والغلاف الجوي وبتأثر على المجتمعات مرتبطة بأنهي عامل طبيعي؟",["Community size","Industrial development","Geographical location","Environment"],["حجم المجتمع","التطور الصناعي (Industrial development)","الموقع الجغرافي","البيئة"],1,"التطور الصناعي: المجتمعات الصناعية أكتر عرضة لأمراض كتير بسبب النفايات السامة في المياه والجو."),
+      M("A densely populated or overpopulated community can easily be attacked by communicable diseases. This is related to:","المجتمع المزدحم بالسكان ممكن يتهاجم بسهولة بالأمراض المعدية. ده مرتبط بـ:",["Community size","Industrial development","Geographical location","Economy"],["حجم المجتمع (Community size)","التطور الصناعي","الموقع الجغرافي","الاقتصاد"],0,"حجم المجتمع: التجمع السكاني الكثيف بيسهّل انتشار الأمراض المعدية."),
+      M("Communities in moist areas being more prone to disease such as malaria when water stagnates is related to:","المجتمعات في المناطق الرطبة بتكون أكتر عرضة لأمراض زي الملاريا لما الميه تتجمع وتركُد، وده مرتبط بـ:",["Community size","Geographical location","Industrial development","Government"],["حجم المجتمع","الموقع الجغرافي (Geographical location)","التطور الصناعي","الحكومة"],1,"الموقع الجغرافي: المناطق الرطبة أكتر عرضة للأمراض، خصوصاً مع تجمع المياه في الأمطار الغزيرة زي الملاريا."),
+      M("Female genital mutilation is given as an example of the effect of:","ختان الإناث مذكور كمثال على تأثير:",["Economy","Government","Community size","Traditions and beliefs"],["الاقتصاد","الحكومة","حجم المجتمع","التقاليد والمعتقدات (Traditions and beliefs)"],3,"التقاليد والمعتقدات من العوامل الاجتماعية الثقافية، ومثالها ختان الإناث."),
+      M("Planning, implementing and providing community services such as water supply and medical supplies is the role of:","تخطيط وتنفيذ وتوفير الخدمات المجتمعية زي إمدادات الميه والمستلزمات الطبية هو دور:",["Economy","Government","Individual behaviour","Traditions and beliefs"],["الاقتصاد","الحكومة (Government)","السلوك الفردي","التقاليد والمعتقدات"],1,"الحكومة: التخطيط وتنفيذ وتوفير الخدمات المجتمعية زي المياه والإمدادات الطبية، وده بيأثر مباشرة على صحة المجتمع."),
+      M("Health education on the use of mosquito-treated nets is an example of which community organization factor?","التثقيف الصحي عن استخدام الناموسيات المعالجة مثال على أنهي عامل من عوامل تنظيم المجتمع؟",["Individual behaviour","Economy","Geographical location","Educational factors"],["السلوك الفردي","الاقتصاد","الموقع الجغرافي","العوامل التعليمية (Educational factors)"],3,"العوامل التعليمية: ضعف التعليم أو الأمية بيأثر على الصحة، ومثالها التثقيف باستخدام الناموسيات المعالجة والنظافة لمنع الكوليرا."),
+      M("Which of the following is listed among the social and demographic factors?","أنهي من دول مذكور ضمن العوامل الاجتماعية والديموغرافية؟",["Industrial development and community size","Media and social support","Age, gender, marital status, living arrangement and socioeconomic status","Knowledge and physiology"],["التطور الصناعي وحجم المجتمع","الإعلام والدعم الاجتماعي","السن، النوع، الحالة الاجتماعية، ترتيب المعيشة، والمستوى الاجتماعي الاقتصادي","المعرفة والفسيولوجيا"],2,"العوامل الاجتماعية والديموغرافية: السن، النوع، الحالة الاجتماعية، ترتيب المعيشة، والمستوى الاجتماعي الاقتصادي."),
+      M("Which statement about age and illness is correct?","أنهي جملة عن السن والمرض صح؟",["Older people report fewer physician visits","Childhood signifies poor health","Age has no effect on health","Illness and decline in health increase as one gets older, with more activity restriction and physician visits"],["كبار السن بيبلغوا عن زيارات أطباء أقل","الطفولة بتعني صحة ضعيفة","السن ملوش تأثير على الصحة","المرض وتدهور الصحة بيزيدوا مع التقدم في السن، مع قيود نشاط وزيارات أطباء أكتر"],3,"الطفولة والشباب بيدلوا على الصحة والحيوية، والمرض والتدهور بيزيدوا مع السن، وكبار السن بيبلغوا عن قيود نشاط وزيارات أطباء ومضاعفات أمراض مزمنة أكتر."),
+      M("Studies have shown that women, compared with men:","الدراسات وضحت إن النساء، مقارنة بالرجال:",["Report more illnesses and are more likely to engage in health-seeking behaviour","Report fewer illnesses and avoid health care","Never develop breast cancer","Are less affected by childbirth experiences"],["بيبلغوا عن أمراض أكتر وأكثر احتمالاً إنهم يقوموا بسلوك البحث عن الرعاية الصحية","بيبلغوا عن أمراض أقل وبيبعدوا عن الرعاية الصحية","عمرهم ما بيجيلهم سرطان ثدي","أقل تأثراً بتجارب الولادة"],0,"النساء بيبلغوا عن أمراض أكتر وأكتر ميلاً لسلوك البحث عن الرعاية الصحية بسبب تجارب زي الولادة والأمومة."),
+      M("Compared with married individuals, unmarried individuals:","مقارنة بالمتزوجين، الأفراد غير المتزوجين:",["Report fewer symptoms","Report more symptoms and think themselves to be in poorer health","Are never affected by stress","Have better feeding habits"],["بيبلغوا عن أعراض أقل","بيبلغوا عن أعراض أكتر وبيشوفوا نفسهم في صحة أضعف","عمرهم ما بيتأثروا بالضغط","عندهم عادات تغذية أحسن"],1,"غير المتزوجين بيبلغوا عن أعراض أكتر وبيشوفوا صحتهم أضعف، يمكن بسبب عادات التغذية الرديئة ومخاطر صحية مرتبطة."),
+      M("Which statement about living conditions is correct?","أنهي جملة عن ظروف المعيشة صح؟",["Those living with four or more others report the fewest symptoms","Crowding improves health","Ventilation has no effect on disease","People in crowded, poorly ventilated environments are more vulnerable to diseases than those in neat, spacious ones"],["اللي عايشين مع أربعة أو أكتر بيبلغوا عن أقل أعراض","الزحمة بتحسن الصحة","التهوية ملهاش تأثير على المرض","الناس في الأماكن المزدحمة وقليلة التهوية أكثر عرضة للأمراض من اللي عايشين في أماكن مرتبة وواسعة"],3,"اللي بيعيشوا مع واحد لتلاتة بيبلغوا عن أقل أعراض مقارنة بأربعة أو أكثر، والزحمة وضعف التهوية بتزود قابلية المرض."),
+      M("A poor person is more likely to:","الشخص الفقير بيكون أكتر احتمالاً إنه:",["Live in a better environment","Have better access to health services","Have less purchasing power, poor feeding habits and poor health service, and die younger due to complications of diseases","Live longer than wealthier people"],["يعيش في بيئة أحسن","يوصل لخدمات صحية أحسن","تكون قوته الشرائية أقل وعاداته الغذائية أسوأ وخدمته الصحية أضعف ويموت أصغر بسبب مضاعفات الأمراض","يعيش أطول من الأغنياء"],2,"المستوى الاجتماعي الاقتصادي مهم: الفقير قوته الشرائية أقل وتغذيته أسوأ وخدمته الصحية أضعف وبيعيش في بيئة أسوأ وبيموت أصغر بسبب المضاعفات."),
+      M("Proper disposal of waste products and clearing stagnant water in the compound to prevent harbouring mosquitoes is an example of:","التخلص السليم من النفايات وتجفيف المياه الراكدة في المحيط السكني لمنع تكاثر البعوض مثال على:",["Individual behaviour","Educational factors","Government","Geographical location"],["السلوك الفردي (Individual behaviour)","العوامل التعليمية","الحكومة","الموقع الجغرافي"],0,"السلوك الفردي: صحة المجتمع بتتأثر جداً بالأفراد وعاداتهم الصحية، زي التخلص الصحيح من النفايات وتجفيف المياه الراكدة.")
+    ]
+  },
+  {
+    name:"المحاضرة 3: أسئلة صح وغلط (True / False)",
+    nameEn:"Part B — True or False",
+    originalName:"المحاضرة 3: أسئلة صح وغلط (True / False)",
+    lectureIdx:1,lectureShort:"المحاضرة 3",
+    questions:[
+      T("Poor education or illiteracy affects health when people are not educated on how to prevent diseases.","ضعف التعليم أو الأمية بيأثر على الصحة لما الناس ميكونوش متعلمين إزاي يمنعوا الأمراض.",1,"صح — من العوامل التعليمية."),
+      T("The cleanliness of the environment has no relation to the occurrence of disease.","نظافة البيئة ملهاش علاقة بحدوث الأمراض.",0,"غلط — البيئة النظيفة ضرورية للصحة وبتقلل حدوث الأمراض وانتقالها."),
+      T("Individuals living with four or more others report the fewest symptoms.","الأفراد اللي عايشين مع أربعة أو أكتر بيبلغوا عن أقل أعراض.",0,"غلط — الأقل أعراضاً هم اللي بيعيشوا مع واحد لتلاتة."),
+      T("Perceived coping inefficacy has no effect on immune function.","الإحساس بعدم الكفاءة في التأقلم ملوش تأثير على وظائف المناعة.",0,"غلط — بينشّط تغيرات كيميائية حيوية ممكن تأثر على المناعة."),
+      T("Determinants of behaviour can be classified as either internal or external factors.","محددات السلوك ممكن تتصنف إما كعوامل داخلية أو خارجية.",1,"صح — الداخلية زي المعرفة، والخارجية زي الدعم الاجتماعي."),
+      T("Older people are likely to report more activity restriction and physician visits.","كبار السن أكثر احتمالاً إنهم يبلغوا عن قيود نشاط وزيارات أطباء أكتر.",1,"صح — بسبب الأمراض المزمنة وضعف المناعة."),
+      T("An economically well-off community has low chances of disease outbreaks because it has proper health care and drainage systems.","المجتمع الغني اقتصادياً فرص تفشي الأوبئة فيه قليلة عشان عنده رعاية صحية وأنظمة صرف كويسة.",1,"صح — عكس المجتمع الفقير."),
+      T("Studies have shown that men report more illnesses than women.","الدراسات وضحت إن الرجالة بيبلغوا عن أمراض أكتر من الستات.",0,"غلط — النساء هن اللي بيبلغوا عن أمراض أكتر."),
+      T("The government has no direct effect on community health.","الحكومة ملهاش تأثير مباشر على صحة المجتمع.",0,"غلط — بتخطط وتنفذ وتوفر الخدمات المجتمعية اللي بتأثر مباشرة على الصحة."),
+      T("Industrially developed communities are less likely to be affected by diseases.","المجتمعات المتطورة صناعياً أقل عرضة للإصابة بالأمراض.",0,"غلط — أكتر عرضة لأمراض بسبب النفايات السامة."),
+      T("A poor person is more likely to die younger due to complications of diseases.","الشخص الفقير أكثر احتمالاً إنه يموت أصغر بسبب مضاعفات الأمراض.",1,"صح — من تأثير المستوى الاجتماعي الاقتصادي."),
+      T("Media messages have no effect on people's determination to modify unhealthy habits.","رسائل الإعلام ملهاش تأثير على عزيمة الناس لتغيير العادات غير الصحية.",0,"غلط — الرسائل الإعلامية بتزود العزيمة على تغيير العادات الضارة."),
+      T("A densely populated community can easily be attacked by communicable diseases.","المجتمع المزدحم بالسكان ممكن يتهاجم بسهولة بالأمراض المعدية.",1,"صح — ده تأثير حجم المجتمع."),
+      T("Information alone is always sufficient to change refractory health-impairing habits.","المعلومات لوحدها كافية دايماً لتغيير العادات الصحية الضارة العنيدة.",0,"غلط — المعلومات لوحدها مش دايماً بتأثر كتير على العادات العنيدة."),
+      T("Unmarried individuals report more symptoms than married individuals.","غير المتزوجين بيبلغوا عن أعراض أكتر من المتزوجين.",1,"صح — وبيشوفوا صحتهم أسوأ."),
+      T("Social factors can aid, retard or undermine efforts at personal change.","العوامل الاجتماعية ممكن تساعد أو تعطل أو تقوّض محاولات التغيير الشخصي.",1,"صح — حسب طبيعتها.")
+    ]
+  },
+  {
+    name:"المحاضرة 5: أسئلة الاختيارات (MCQ)",
+    nameEn:"Part A — Multiple Choice Questions",
+    originalName:"المحاضرة 5: أسئلة الاختيارات (MCQ)",
+    lectureIdx:2,lectureShort:"المحاضرة 5",
+    questions:[
+      M("The relationship between anxiety and illness is described as:","العلاقة بين القلق والمرض بتتوصف إنها:",["A chicken-and-egg scenario regarding the causal relationship","A purely one-directional relationship","A proven absence of relationship","A relationship limited to children"],["سيناريو البيضة والفرخة بخصوص العلاقة السببية","علاقة في اتجاه واحد بس","غياب مثبت لأي علاقة","علاقة مقتصرة على الأطفال"],0,"العلاقة بين القلق والمرض ثابتة، لكن السببية بينهم زي 'البيضة والفرخة': مش واضح مين السبب في مين."),
+      M("Anxiety disorders such as social anxiety disorder (SAD) tend to be associated with:","اضطرابات القلق زي اضطراب القلق الاجتماعي (SAD) بتميل إنها ترتبط بـ:",["Only skin diseases","Heart disease, gastrointestinal issues and respiratory illness","Only bone fractures","Only vitamin deficiency"],["أمراض الجلد وبس","أمراض القلب ومشاكل الجهاز الهضمي والأمراض التنفسية","كسور العظم وبس","نقص الفيتامينات وبس"],1,"اضطرابات القلق زي SAD بترتبط بأمراض القلب ومشاكل الجهاز الهضمي والأمراض التنفسية."),
+      M("Chronic respiratory diseases such as asthma and COPD have been shown to have:","أمراض التنفس المزمنة زي الربو و COPD ثبت إن عندها:",["Lower rates of anxiety","No relation to anxiety","Only physical symptoms","Higher rates of anxiety"],["معدلات قلق أقل","مفيش علاقة بالقلق","أعراض جسدية وبس","معدلات قلق أعلى"],3,"مرضى الأمراض التنفسية المزمنة (الربو وCOPD) عندهم معدلات قلق أعلى."),
+      M("Higher rates of anxiety have been linked to the development of which condition in those diagnosed with gastroenteritis?","معدلات القلق الأعلى اتربطت بتطور أنهي حالة عند اللي اتشخصوا بالتهاب المعدة والأمعاء؟",["Irritable bowel syndrome (IBS)","Hypertension","Asthma","Diabetes"],["متلازمة القولون العصبي (IBS)","ضغط الدم المرتفع","الربو","السكر"],0,"القلق العالي اتربط بتطور القولون العصبي (IBS) عند المصابين بالتهاب المعدة والأمعاء."),
+      M("A connection has been shown between phobic anxiety and:","تم إثبات وجود ارتباط بين القلق الرهابي (Phobic anxiety) و:",["Hyperthyroidism","Anemia","Sudden cardiac death","Asthma only"],["فرط نشاط الدرقية","الأنيميا","الموت القلبي المفاجئ (Sudden cardiac death)","الربو وبس"],2,"فيه ارتباط بين القلق الرهابي والموت القلبي المفاجئ."),
+      M("Which level of anxiety is associated with the tension of day-to-day living, where the perceptual field is increased?","أنهي مستوى من القلق مرتبط بتوتر الحياة اليومية العادية، وفيه المجال الإدراكي بيزيد؟",["Moderate anxiety","Mild anxiety","Severe anxiety","Panic"],["القلق المتوسط","القلق الخفيف (Mild anxiety)","القلق الشديد","الذعر"],1,"القلق الخفيف: توتر الحياة اليومية، الشخص يقظ ومجاله الإدراكي بيزيد ويشوف ويسمع ويستوعب أكتر."),
+      M("In which level does the person focus only on immediate concerns with narrowing of the perceptual field?","في أنهي مستوى الشخص بيركز بس على الاهتمامات الفورية مع تضييق المجال الإدراكي؟",["Mild anxiety","Severe anxiety","Panic","Moderate anxiety"],["القلق الخفيف","القلق الشديد","الذعر","القلق المتوسط (Moderate anxiety)"],3,"القلق المتوسط: التركيز على الاهتمامات المباشرة بس، وتضيق المجال الإدراكي (يشوف ويسمع ويستوعب أقل)."),
+      M("A significant reduction in the perceptual field, focus on a specific detail, and behavior aimed at relieving anxiety with much direction needed is:","انخفاض كبير في المجال الإدراكي، والتركيز على تفصيلة معينة، وسلوك موجه لتخفيف القلق مع الحاجة لتوجيه كتير هو:",["Mild anxiety","Moderate anxiety","Severe anxiety","Panic"],["القلق الخفيف","القلق المتوسط","القلق الشديد (Severe anxiety)","الذعر"],2,"القلق الشديد: انخفاض كبير في المجال الإدراكي، تركيز على تفصيلة واحدة، وكل السلوك موجه لتخفيف القلق ومحتاج توجيه كتير."),
+      M("Dread, terror, details blown out of proportion and complete loss of control describe:","الرعب والفزع وتضخيم التفاصيل وفقدان السيطرة الكامل بيوصفوا:",["Severe anxiety","Moderate anxiety","Mild anxiety","Panic"],["القلق الشديد","القلق المتوسط","القلق الخفيف","الذعر / الهلع (Panic)"],3,"الذعر (Panic): رعب وفزع، التفاصيل بتتضخم، وفقدان كامل للسيطرة لدرجة إن الشخص مش قادر يعمل حاجة حتى مع التوجيه."),
+      M("Anxiety may be defined as:","القلق (Anxiety) ممكن يتعرف على إنه:",["Apprehension, tension or uneasiness from anticipation of danger","A permanent loss of memory","A physical injury to the brain","A reaction to real, immediate danger only"],["توجس أو توتر أو عدم ارتياح بسبب توقع خطر","فقدان دائم للذاكرة","إصابة جسدية في المخ","رد فعل لخطر حقيقي وفوري وبس"],0,"القلق: خوف وتوتر وعدم ارتياح من توقع خطر."),
+      M("Recurrent and persistent thoughts, impulses or images experienced as intrusive and stressful are called:","الأفكار أو الاندفاعات أو الصور المتكررة والمستمرة اللي بتتحس إنها مقتحمة ومجهدة اسمها:",["Compulsions","Phobias","Obsessions","Panic attacks"],["الأفعال القهرية","الفوبيا","الوساوس (Obsessions)","نوبات الهلع"],2,"الوساوس (Obsessions) أفكار أو اندفاعات أو صور متكررة ومستمرة بتحس إنها مقتحمة ومجهدة."),
+      M("Repetitive, ritualistic behaviors that the individual feels compelled to perform to decrease anxiety are called:","السلوكيات المتكررة الطقسية اللي الفرد بيحس إنه مدفوع يعملها لتقليل القلق اسمها:",["Obsessions","Compulsions","Phobias","Delusions"],["الوساوس","الأفعال القهرية (Compulsions)","الفوبيا","الضلالات"],1,"الأفعال القهرية (Compulsions) سلوكيات متكررة طقسية الشخص بيحس إنه مدفوع يعملها لتقليل القلق."),
+      M("Obsessive-compulsive disorder (OCD) is characterized by:","اضطراب الوسواس القهري (OCD) بيتميز بـ:",["Only compulsions","Only obsessions","Excessive fear of open spaces","The presence of obsessions, compulsions or both, causing significant distress or impairment"],["أفعال قهرية وبس","وساوس وبس","خوف مفرط من الأماكن المفتوحة","وجود وساوس أو أفعال قهرية أو الاتنين معاً، بتسبب ضيق أو اختلال كبير"],3,"OCD بيتميز بوجود وساوس أو أفعال قهرية أو الاتنين، بشدة كافية تسبب ضيق أو اختلال في الأداء."),
+      M("Which feature distinguishes panic disorder?","أنهي ميزة بتميز اضطراب الهلع (Panic disorder)؟",["Excessive worry for at least 6 months","Recurrent, unexpected panic attacks with a feeling of impending doom, usually lasting minutes","Fear triggered only by a specific object","Repetitive rituals"],["قلق مفرط لمدة 6 شهور على الأقل","نوبات هلع متكررة غير متوقعة مع إحساس بالهلاك الوشيك، عادة بتستمر دقائق","خوف يظهر بسبب شيء محدد وبس","طقوس متكررة"],1,"اضطراب الهلع: نوبات هلع متكررة غير متوقعة مع إحساس بالهلاك الوشيك وأعراض جسدية شديدة، وبتستمر دقايق (ونادراً ساعات)."),
+      M("In panic disorder, the symptoms differ from specific phobia because they:","في اضطراب الهلع، الأعراض بتختلف عن الفوبيا المحددة لأنها:",["Occur only when the person sees a specific object","Last for days","Come on unexpectedly, not immediately before or on exposure to a usual anxiety-causing situation","Are always predictable"],["بتحصل بس لما الشخص يشوف شيء محدد","بتستمر لأيام","بتيجي بشكل غير متوقع، مش مباشرة قبل أو وقت التعرض لموقف معتاد مسبب للقلق","دايماً متوقعة"],2,"أعراض اضطراب الهلع بتيجي فجأة ومش بتحصل لحظة التعرض لموقف معين زي الفوبيا المحددة."),
+      M("Generalized anxiety disorder (GAD) requires persistent, excessive anxiety and worry occurring more days than not for at least:","اضطراب القلق العام (GAD) بيتطلب قلق وانشغال مفرط ومستمر أغلب الأيام لمدة لا تقل عن:",["6 months","1 month","3 months","12 months"],["6 شهور","شهر واحد","3 شهور","12 شهر"],0,"اضطراب القلق العام (GAD): قلق وانشغال مفرط ومستمر معظم الأيام لمدة 6 شهور على الأقل."),
+      M("Muscle tension, restlessness and feeling keyed up or on edge are associated with:","التوتر العضلي والتململ والإحساس بالتوتر أو إن الشخص على أعصابه مرتبطين بـ:",["Specific phobia","Generalized anxiety disorder","Panic disorder","Agoraphobia"],["الفوبيا المحددة","اضطراب القلق العام (GAD)","اضطراب الهلع","رهاب الأماكن المفتوحة"],1,"التوتر العضلي والأرق والإحساس بالتوتر الزايد مرتبط بـ GAD."),
+      M("Fear of being in places or situations from which escape might be difficult or help unavailable is:","الخوف من الوجود في أماكن أو مواقف صعب الهروب منها أو المساعدة مش متاحة فيها هو:",["Social anxiety disorder","Specific phobia","Agoraphobia","OCD"],["اضطراب القلق الاجتماعي","الفوبيا المحددة","رهاب الخلاء / الأماكن المفتوحة (Agoraphobia)","الوسواس القهري"],2,"رهاب الأماكن المفتوحة/المزدحمة (Agoraphobia): خوف من أماكن صعب الهروب منها أو مفيش مساعدة، وفي الحالات الشديدة مبيقدرش يخرج من البيت من غير مرافق."),
+      M("Excessive fear of situations in which a person might do something embarrassing or be evaluated negatively, with sweating, tachycardia and dyspnea, is:","الخوف المفرط من مواقف ممكن الشخص يعمل فيها حاجة محرجة أو يتقيّم سلبياً، مع عرق وسرعة ضربات قلب وضيق نفس، هو:",["Agoraphobia","Specific phobia","Panic disorder","Social anxiety disorder (social phobia)"],["رهاب الخلاء","الفوبيا المحددة","اضطراب الهلع","اضطراب القلق الاجتماعي (الفوبيا الاجتماعية)"],3,"الرهاب الاجتماعي: خوف مفرط من مواقف ممكن يتعمل فيها حاجة محرجة أو يتقيّم سلبياً، مع عرق وسرعة قلب وضيق نفس."),
+      M("Fear of snakes or heights, with an excessive, unreasonable reaction, is an example of:","الخوف من التعابين أو المرتفعات، مع رد فعل مفرط وغير معقول، مثال على:",["Agoraphobia","Specific phobia","Social anxiety disorder","GAD"],["رهاب الخلاء","الفوبيا المحددة (Specific phobia)","اضطراب القلق الاجتماعي","اضطراب القلق العام"],1,"الفوبيا المحددة: خوف من أشياء أو مواقف معينة (زي الثعابين والمرتفعات) برد فعل مفرط وغير معقول."),
+      M("Prominent anxiety symptoms judged to be caused by the direct physiological effects of a drug, medication or toxin describe:","أعراض القلق البارزة اللي بيتحكم عليها إنها ناتجة عن التأثير الفسيولوجي المباشر لمخدر أو دواء أو سم بتوصف:",["Substance/medication-induced anxiety disorder","Anxiety disorder due to another medical condition","GAD","Panic disorder"],["اضطراب القلق المستحث بالمواد/الأدوية","اضطراب القلق الناتج عن حالة طبية أخرى","اضطراب القلق العام","اضطراب الهلع"],0,"القلق المستحث بالمواد: أعراض قلق بارزة سببها التأثير الفسيولوجي المباشر لمادة (مخدر، دواء، سم)، وممكن تحصل أثناء التسمم أو الانسحاب."),
+      M("Medical conditions known to cause anxiety disorders include:","الحالات الطبية المعروف إنها بتسبب اضطرابات قلق بتشمل:",["Only dental disorders","Only skin disorders","Endocrine, cardiovascular, respiratory, metabolic and neurological disorders","Only orthopedic disorders"],["أمراض الأسنان وبس","أمراض الجلد وبس","اضطرابات الغدد الصماء والقلب والأوعية والتنفس والأيض والأعصاب","أمراض العظام وبس"],2,"القلق بسبب حالة طبية أخرى: أعراضه نتيجة فسيولوجية مباشرة لحالة طبية زي اضطرابات الغدد والقلب والتنفس والأيض والأعصاب."),
+      M("Which of the following groups has been shown to have higher rates of anxiety?","أنهي من المجموعات التالية ثبت إن عندهم معدلات قلق أعلى؟",["Only people with no chronic illness","Only people with fractures","Only people with skin allergies","People with hypertension, thyroid disease and cancer"],["الناس اللي معندهمش أمراض مزمنة وبس","الناس اللي عندهم كسور وبس","الناس اللي عندهم حساسية جلد وبس","الناس اللي عندهم ضغط دم مرتفع وأمراض الغدة الدرقية والسرطان"],3,"الناس اللي عندهم ضغط دم مرتفع وأمراض الغدة الدرقية والسرطان عندهم معدلات قلق أعلى."),
+      M("According to DSM-5, substance-induced anxiety may occur during intoxication or withdrawal from which of the following?","حسب DSM-5، القلق المستحث بالمواد ممكن يحصل أثناء التسمم أو الانسحاب من أنهي من دول؟",["Alcohol, caffeine, cannabis or cocaine","Water and fiber","Vitamin supplements only","Only prescription antibiotics"],["الكحول أو الكافيين أو القنب أو الكوكايين","الميه والألياف","مكملات الفيتامينات وبس","المضادات الحيوية الموصوفة وبس"],0,"الأعراض ممكن تحصل أثناء التسمم أو الانسحاب من الكحول والمنشطات والكوكايين والمهلوسات والمهدئات والمنومات والكافيين والقنب وغيرها.")
+    ]
+  },
+  {
+    name:"المحاضرة 5: أسئلة صح وغلط (True / False)",
+    nameEn:"Part B — True or False",
+    originalName:"المحاضرة 5: أسئلة صح وغلط (True / False)",
+    lectureIdx:2,lectureShort:"المحاضرة 5",
+    questions:[
+      T("In moderate anxiety, the perceptual field increases.","في القلق المتوسط، المجال الإدراكي بيزيد.",0,"غلط — في المتوسط المجال الإدراكي بيضيق."),
+      T("Anxiety disorder due to another medical condition is judged to be the direct physiological consequence of that condition.","اضطراب القلق الناتج عن حالة طبية أخرى بيتحكم عليه إنه نتيجة فسيولوجية مباشرة لتلك الحالة.",1,"صح — زي اضطرابات الغدد والقلب والتنفس والأيض والأعصاب."),
+      T("Agoraphobia is fear of places or situations from which escape might be difficult.","رهاب الخلاء (Agoraphobia) هو الخوف من أماكن أو مواقف صعب الهروب منها.",1,"صح — أو إن المساعدة ممكن متكونش متاحة."),
+      T("Panic attacks in panic disorder usually last several days.","نوبات الهلع في اضطراب الهلع عادة بتستمر عدة أيام.",0,"غلط — بتستمر دقايق، ونادراً ساعات."),
+      T("GAD requires excessive anxiety and worry occurring more days than not for at least 6 months.","اضطراب القلق العام (GAD) بيتطلب قلق وانشغال مفرط أغلب الأيام لمدة 6 شهور على الأقل.",1,"صح — مع تأثير على الأداء الاجتماعي أو المهني."),
+      T("Compulsions are repetitive, ritualistic behaviors performed to decrease anxiety and discomfort.","الأفعال القهرية هي سلوكيات متكررة طقسية بتتعمل لتقليل القلق وعدم الارتياح.",1,"صح — أما الوساوس فأفكار."),
+      T("In specific phobia, the person's reaction is proportionate and reasonable to the actual danger.","في الفوبيا المحددة، رد فعل الشخص بيكون متناسب ومعقول مع الخطر الحقيقي.",0,"غلط — رد الفعل مفرط وغير معقول وغير مناسب."),
+      T("Anxiety disorders such as SAD tend to be associated with heart disease, gastrointestinal issues and respiratory illness.","اضطرابات القلق زي القلق الاجتماعي بتميل إنها ترتبط بأمراض القلب ومشاكل الجهاز الهضمي والتنفسي.",1,"صح — الارتباط ثابت."),
+      T("In severe anxiety, all behavior is aimed at relieving anxiety.","في القلق الشديد، كل السلوك بيكون موجه لتخفيف القلق.",1,"صح — والشخص محتاج توجيه كتير للتحول لمجال تاني."),
+      T("The causal relationship between anxiety and illness is fully understood and one-directional.","العلاقة السببية بين القلق والمرض مفهومة تماماً وفي اتجاه واحد.",0,"غلط — العلاقة السببية مش واضحة وبتتوصف بالبيضة والفرخة."),
+      T("In mild anxiety, the person is alert and the perceptual field is increased.","في القلق الخفيف، الشخص بيكون يقظ والمجال الإدراكي بيزيد.",1,"صح — الشخص بيشوف وبيسمع وبيستوعب أكتر."),
+      T("Obsessions are repetitive, ritualistic behaviors that the person feels driven to perform.","الوساوس هي سلوكيات متكررة طقسية الشخص بيحس إنه مدفوع يعملها.",0,"غلط — ده وصف الأفعال القهرية؛ الوساوس أفكار أو اندفاعات أو صور متكررة."),
+      T("During panic, the person can function normally if given direction.","أثناء الذعر (Panic)، الشخص يقدر يشتغل طبيعي لو حد اداله توجيه.",0,"غلط — فقدان السيطرة كامل ومش قادر يعمل حاجة حتى مع التوجيه."),
+      T("Substance-induced anxiety disorder occurs only during intoxication, never during withdrawal.","اضطراب القلق المستحث بالمواد بيحصل وقت التسمم بس ومبيحصلش أبداً وقت الانسحاب.",0,"غلط — ممكن تحصل أثناء التسمم أو الانسحاب.")
+    ]
+  }
+];
+
+QUESTION_BANK.forEach(function(sec){
+  sec.questions.forEach(function(q,idx){q.num=idx+1;});
+});
+
+var LECTURES=[
+  {idx:0,nameEn:"المحاضرة الثانية - Lecture 2: Body-Mind Relationship",shortName:"المحاضرة 2",origName:"المحاضرة 2: Body-Mind Relationship",partIndices:[0,1]},
+  {idx:1,nameEn:"المحاضرة الثالثة - Lecture 3: Factors Affecting Human Behaviour",shortName:"المحاضرة 3",origName:"المحاضرة 3: Factors Affecting Human Behaviour",partIndices:[2,3]},
+  {idx:2,nameEn:"المحاضرة الخامسة - Lecture 5: Anxiety Responses to Illness",shortName:"المحاضرة 5",origName:"المحاضرة 5: Anxiety Responses to Illness",partIndices:[4,5]}
+];
+LECTURES.forEach(function(lec){
+  lec.totalQuestions=lec.partIndices.reduce(function(sum,pi){return sum+QUESTION_BANK[pi].questions.length;},0);
+});
+
+const LS_KEY='behavior_foundations_qbank_v2';
+let state={mode:'practice',order:'device',showTranslation:true,timerSeconds:0,quizQuestions:[],currentIndex:0,correctCount:0,wrongCount:0,answered:false,selectedOptionIdx:null,sessionMistakes:[],timerInterval:null,timeLeft:0,questionStates:[]};
+let maleEnglishVoice=null,currentExplainLang='ar',currentExplainName='';
+
+function safeGetLS(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function safeSetLS(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function safeRemoveLS(k){try{localStorage.removeItem(k)}catch(e){}}
+function setTheme(t){document.body.classList.toggle('light',t==='light');document.querySelectorAll('.theme-toggle button').forEach(b=>{b.classList.toggle('active',b.dataset.theme===t)});safeSetLS('informatics_theme',t)}
+function loadProgress(){try{const r=safeGetLS(LS_KEY);if(!r)return{attempted:{},mistakes:{}};return JSON.parse(r)}catch(e){return{attempted:{},mistakes:{}}}}
+function saveProgress(p){safeSetLS(LS_KEY,JSON.stringify(p))}
+function qid(s,n){return s+'___'+n}
+
+function isTFQuestion(q){
+  if(q.options&&q.options.length===2){
+    const o0=(q.options[0].en||'').trim().toLowerCase(),o1=(q.options[1].en||'').trim().toLowerCase();
+    return(o0==='true'||o0.startsWith('true'))&&(o1==='false'||o1.startsWith('false'));
+  }
+  return false;
+}
+
+const EXPLAINS_DATA={
+  "المحاضرة 2: Body-Mind Relationship":{
+    text_ar:"تشمل المحاضرة الثانية (54 سؤالاً: 36 MCQ + 18 True/False):\n• العقل والعلاقة بين الجسم والعقل وأعضاء الحس (الألوان الهادئة والورود للراحة، والألوان الدافئة المشرقة للتنشيط).\n• العضلات (الهيكلية للحركات الظاهرة والملساء للعمليات الحيوية) والغدد (القنوية كالعرقية واللعابية والمعدية، واللا قنوية وتأثير الدرقية وجارات الدرقية على الحالة النفسية).\n• الجهاز العصبي: النصف الأيسر (الكلام والمنطق) والأيمن (العاطفة والإدراك)، الفصوص (الجبهي، الجداري، الصدغي، القذالي).\n• تركيب المخ والجهاز الحوفي (النخاع المستطيل، المخيخ، RAS، الحصين للذاكرة، اللوزة للغضب، المهاد وتحت المهاد) والحبل الشوكي والنواقل العصبية (الأسيتيل كولين، النورإبينفرين، الدوبامين، السيروتونين).",
+    text_en:"Covers Lecture 2 (54 Questions: 36 MCQ + 18 True/False):\n• Mind, body-mind relationship & sense organs (dull colors/flowers for rest vs. bright warm colors for stimulation).\n• Muscles (skeletal vs. smooth) & Glands (duct vs. ductless: thyroid & parathyroid effects).\n• Nervous system: left vs. right hemisphere, lobes (Frontal, Parietal, Temporal, Occipital).\n• Brain structures & limbic system (medulla, cerebellum, RAS, hippocampus, amygdala, thalamus, hypothalamus), spinal cord & neurotransmitters (ACh, NE, Dopamine, Serotonin)."
+  },
+  "المحاضرة 3: Factors Affecting Human Behaviour":{
+    text_ar:"تشمل المحاضرة الثالثة (44 سؤالاً: 28 MCQ + 16 True/False):\n• العوامل الداخلية: المعرفة، الاتجاهات والمعتقدات والقيم، مهارات التكيف والتنظيم الذاتي، الإيمان بالقدرة الذاتية، والحالة المزاجية والفسيولوجيا (المناعة).\n• العوامل الخارجية: الدعم الاجتماعي، رسائل الإعلام، العوامل الثقافية والاقتصادية والسياسية، البيولوجية، نظام الرعاية الصحية، الضغوط البيئية في العمل، والقوانين.\n• العوامل الطبيعية والمجتمعية: النفايات الصناعية، الكثافة السكانية، المياه الراكدة والملاريا، العادات والتقاليد (ختان الإناث)، الحكومة، التعليم، والسلوك الفردي.\n• العوامل الديموغرافية: العمر، النوع (النساء أكثر إبلاغاً وسعياً للعلاج)، الحالة الاجتماعية (المتزوجون أقل أعراضاً)، ترتيب المعيشة (1–3 أشخاص أقل أعراضاً)، والوضع الاقتصادي.",
+    text_en:"Covers Lecture 3 (44 Questions: 28 MCQ + 16 True/False):\n• Internal factors: knowledge, attitudes/beliefs, self-regulation/adaptation skills, self-belief, physiology/immune function.\n• External factors: social support network, media, socio-cultural/economic/political, biologic, health care system, workplace stressors, societal laws.\n• General factors: industrial waste, community size/overpopulation, geographical location/malaria, traditions (FGM), government planning, education, individual behaviour.\n• Social & demographic factors: age, gender, marital status, living arrangement (1–3 others), socioeconomic status."
+  },
+  "المحاضرة 5: Anxiety Responses to Illness":{
+    text_ar:"تشمل المحاضرة الخامسة (38 سؤالاً: 24 MCQ + 14 True/False):\n• القلق والمرض: العلاقة التبادلية (البيضة والفرخة) وارتباط القلق بأمراض القلب والجهاز التنفسي (الربو وCOPD) والقولون العصبي بعد التهاب المعدة والأمعاء، والموت القلبي المفاجئ، والضغط والغدة والسرطان.\n• مستويات القلق الأربعة: الخفيف (يزيد الإدراك)، المتوسط (يضيق المجال الإدراكي)، الشديد (انخفاض حاد وتركيز على تفصيلة واحدة)، الذعر (رعب وفقدان كامل للسيطرة).\n• الاضطرابات: الوسواس القهري OCD (وساوس = أفكار مقتحمة، أفعال قهرية = طقوس لتقليل القلق)، الهلع (نوبات مفاجئة تستمر دقائق)، القلق العام GAD (≥ 6 أشهر مع توتر عضلي)، الفوبيا بأنواعها، والقلق المستحث بالمواد أو الحالات الطبية.",
+    text_en:"Covers Lecture 5 (38 Questions: 24 MCQ + 14 True/False):\n• Anxiety & illness relationship (chicken-and-egg, SAD, COPD/asthma, IBS, sudden cardiac death, hypertension, thyroid, cancer).\n• Four levels of anxiety: Mild, Moderate, Severe, and Panic.\n• Disorders: OCD (obsessions vs. compulsions), Panic disorder (unexpected attacks lasting minutes), GAD (≥6 months), Phobias (agoraphobia, social, specific), and substance/medically related anxiety."
+  },
+  "المحاضرة 2: أسئلة الاختيارات (MCQ)":{
+    text_ar:"36 سؤال اختيار من متعدد (MCQ) على المحاضرة الثانية: العقل وأعضاء الحس، العضلات والغدد، الجهاز العصبي والفصوص والجهاز الحوفي، الحبل الشوكي والنواقل العصبية.",
+    text_en:"36 Multiple Choice Questions for Lecture 2 (Body-Mind Relationship): Mind & sense organs, muscles & glands, CNS & lobes, limbic system, spinal cord & neurotransmitters."
+  },
+  "المحاضرة 2: أسئلة صح وغلط (True / False)":{
+    text_ar:"18 سؤال صواب وخطأ (True/False) بتغطي أهم النقاط الفارقة في المحاضرة الثانية مع تصحيح الخطأ في الشرح.",
+    text_en:"18 True/False questions covering key concepts of Lecture 2 with Arabic corrections and explanations."
+  },
+  "المحاضرة 3: أسئلة الاختيارات (MCQ)":{
+    text_ar:"28 سؤال اختيار من متعدد (MCQ) على المحاضرة الثالثة: العوامل الداخلية، العوامل الخارجية، العوامل الطبيعية والمجتمعية، والعوامل الاجتماعية والديموغرافية.",
+    text_en:"28 Multiple Choice Questions for Lecture 3 (Factors Affecting Human Behaviour): Internal, external, physical/community organization, and social/demographic determinants."
+  },
+  "المحاضرة 3: أسئلة صح وغلط (True / False)":{
+    text_ar:"16 سؤال صواب وخطأ (True/False) بتغطي العوامل الداخلية والخارجية والمجتمعية والديموغرافية في المحاضرة الثالثة.",
+    text_en:"16 True/False questions covering internal, external, community, and demographic factors from Lecture 3."
+  },
+  "المحاضرة 5: أسئلة الاختيارات (MCQ)":{
+    text_ar:"24 سؤال اختيار من متعدد (MCQ) على المحاضرة الخامسة: القلق والمرض، مستويات القلق الأربعة، الوسواس القهري OCD، الهلع، القلق العام GAD، الفوبيا، والقلق المستحث طبياً.",
+    text_en:"24 Multiple Choice Questions for Lecture 5 (Anxiety Responses to Illness): Anxiety-illness links, 4 levels of anxiety, OCD, Panic Disorder, GAD, Phobias, and substance/medically induced anxiety."
+  },
+  "المحاضرة 5: أسئلة صح وغلط (True / False)":{
+    text_ar:"14 سؤال صواب وخطأ (True/False) بتراجع الفروق الدقيقة بين مستويات القلق واضطراباته في المحاضرة الخامسة.",
+    text_en:"14 True/False questions reviewing fine distinctions across anxiety levels and anxiety disorders in Lecture 5."
+  }
+};
+
+function showExplanation(name){
+  currentExplainName=name;
+  const box=document.getElementById('section-explanation'),title=document.getElementById('explain-title'),textDiv=document.getElementById('explain-text');
+  const d=EXPLAINS_DATA[name];title.textContent=name;
+  if(!d){textDiv.textContent=currentExplainLang==='ar'?'لا يوجد شرح':'No explanation.';box.classList.add('show');updateExplainTextClass();return;}
+  textDiv.innerHTML=(currentExplainLang==='ar'?d.text_ar:d.text_en).replace(/\n/g,'<br>');
+  updateExplainTextClass();box.classList.add('show');
+}
+function updateExplainTextClass(){const t=document.getElementById('explain-text');t.classList.remove('ar','en');t.classList.add(currentExplainLang);}
+function closeExplanation(){document.getElementById('section-explanation').classList.remove('show');}
+function setExplainLang(l){currentExplainLang=l;document.querySelectorAll('.explain-controls .lang-btn').forEach(b=>{b.classList.toggle('active',b.dataset.lang===l)});if(currentExplainName)showExplanation(currentExplainName);}
+
+function updateHomeStats(){
+  const p=loadProgress(),keys=Object.keys(p.attempted||{});let c=0,w=0;
+  keys.forEach(k=>{if(p.attempted[k]==='correct')c++;else w++});
+  const total=keys.length,pct=total?Math.round((c/total)*100):0;
+  document.getElementById('statAttempted').textContent=total;
+  document.getElementById('statCorrect').textContent=c;
+  document.getElementById('statWrong').textContent=w;
+  document.getElementById('progressPercent').innerHTML=pct+'<small>%</small>';
+  document.getElementById('progressCircle').style.strokeDashoffset=176-(pct/100)*176;
+  updateWeakSectionSuggestion(p);
+}
+
+function updateWeakSectionSuggestion(p){
+  const att=p.attempted||{};let bestIdx=-1,bestRate=0,bestName='';
+  QUESTION_BANK.forEach((sec,idx)=>{
+    let a=0,w=0;sec.questions.forEach(q=>{const k=qid(sec.name,q.num);if(att[k]!==undefined){a++;if(att[k]==='wrong')w++}});
+    if(a>=2){const rate=w/a;if(rate>bestRate){bestRate=rate;bestIdx=idx;bestName=sec.name}}
+  });
+  const link=document.getElementById('weakLink');
+  if(bestIdx>=0&&bestRate>0){
+    link.style.display='flex';document.getElementById('weakSectionName').textContent=bestName;
+    document.getElementById('weakSectionRate').textContent=Math.round(bestRate*100)+'%';link.dataset.sectionIdx=bestIdx;
+  }else link.style.display='none';
+}
+
+function syncLectureHeaderState(lecIdx){
+  var grp=document.querySelector('.lecture-group[data-lec-idx="'+lecIdx+'"]');
+  if(!grp)return;
+  var header=grp.querySelector('.lecture-header'),icon=header.querySelector('.lec-check i');
+  var items=grp.querySelectorAll('.section-item'),act=grp.querySelectorAll('.section-item.active').length;
+  header.classList.remove('active','partial');
+  if(act===items.length&&items.length>0){header.classList.add('active');icon.className='fas fa-check';}
+  else if(act>0){header.classList.add('partial');icon.className='fas fa-minus';}
+  else{icon.className='';}
+}
+
+function buildSectionList(){
+  var wrap=document.getElementById('section-list');if(!wrap)return;
+  wrap.innerHTML='';
+  LECTURES.forEach(function(lec){
+    var grp=document.createElement('div');
+    grp.className='lecture-group'+(lec.idx===0?' expanded':'');
+    grp.dataset.lecIdx=lec.idx;
+
+    var header=document.createElement('div');
+    header.className='lecture-header active';
+
+    var cw=document.createElement('div');cw.className='lec-check-wrap';
+    var chk=document.createElement('span');chk.className='lec-check';chk.innerHTML='<i class="fas fa-check"></i>';
+    cw.appendChild(chk);
+    cw.onclick=function(e){
+      e.stopPropagation();
+      var items=grp.querySelectorAll('.section-item');
+      var allAct=Array.from(items).every(function(el){return el.classList.contains('active');});
+      items.forEach(function(el){el.classList.toggle('active',!allAct);});
+      syncLectureHeaderState(lec.idx);updateToggleAllButton();
+    };
+
+    var tw=document.createElement('div');tw.className='lec-title-wrap';
+    tw.innerHTML='<span class="lec-title">'+lec.nameEn+'</span><span class="lec-sub-meta">'+lec.partIndices.length+' أجزاء (MCQ + T/F) • '+lec.totalQuestions+' سؤال</span>';
+
+    var aw=document.createElement('div');aw.className='lec-actions';
+    var pBtn=document.createElement('button');pBtn.className='play-part-btn';pBtn.type='button';pBtn.innerHTML='<i class="fas fa-play"></i> ابدأ';
+    pBtn.onclick=function(e){e.stopPropagation();launchParts(lec.partIndices);};
+
+    var pdfBtn=document.createElement('button');pdfBtn.className='pdf-btn';pdfBtn.type='button';pdfBtn.title='تحميل المحاضرة كاملة PDF';
+    pdfBtn.innerHTML='<i class="fas fa-file-pdf"></i>';
+    pdfBtn.onclick=function(e){e.stopPropagation();openPdfModal(lec.partIndices);};
+
+    var iBtn=document.createElement('button');iBtn.className='info-btn';iBtn.type='button';iBtn.innerHTML='<i class="fas fa-info-circle"></i>';
+    iBtn.onclick=function(e){e.stopPropagation();showExplanation(lec.origName);};
+
+    var cnt=document.createElement('span');cnt.className='cnt';cnt.textContent=lec.totalQuestions;
+    var expIc=document.createElement('i');expIc.className='fas fa-chevron-down lec-expand-icon';
+
+    aw.appendChild(pBtn);aw.appendChild(pdfBtn);aw.appendChild(iBtn);aw.appendChild(cnt);aw.appendChild(expIc);
+    header.appendChild(cw);header.appendChild(tw);header.appendChild(aw);
+    header.onclick=function(){grp.classList.toggle('expanded');};
+
+    var partsWrap=document.createElement('div');partsWrap.className='lecture-parts';
+    lec.partIndices.forEach(function(pIdx){
+      var part=QUESTION_BANK[pIdx];
+      var div=document.createElement('div');div.className='section-item active';div.dataset.idx=pIdx;
+
+      var pc=document.createElement('button');pc.className='part-check-btn';pc.type='button';pc.innerHTML='<i class="fas fa-check"></i>';
+      pc.onclick=function(e){e.stopPropagation();div.classList.toggle('active');syncLectureHeaderState(lec.idx);updateToggleAllButton();};
+
+      var nd=document.createElement('div');nd.className='sec-title';
+      nd.innerHTML='<span class="part-ar">'+part.name+'</span><span class="part-en">'+part.nameEn+'</span>';
+      nd.onclick=function(){div.classList.toggle('active');syncLectureHeaderState(lec.idx);updateToggleAllButton();};
+
+      var pb=document.createElement('div');pb.className='part-btns';
+      var cs=document.createElement('span');cs.className='cnt';cs.textContent=part.questions.length;
+      var sb=document.createElement('button');sb.className='play-part-btn';sb.type='button';sb.innerHTML='<i class="fas fa-play"></i> ابدأ';
+      sb.onclick=function(e){e.stopPropagation();launchParts([pIdx]);};
+      var pPdfBtn=document.createElement('button');pPdfBtn.className='pdf-btn';pPdfBtn.type='button';pPdfBtn.title='تحميل الجزء ده PDF';
+      pPdfBtn.innerHTML='<i class="fas fa-file-pdf"></i>';
+      pPdfBtn.onclick=function(e){e.stopPropagation();openPdfModal([pIdx]);};
+      var ib=document.createElement('button');ib.className='info-btn';ib.type='button';ib.innerHTML='<i class="fas fa-info-circle"></i>';
+      ib.onclick=function(e){e.stopPropagation();showExplanation(part.originalName);};
+
+      pb.appendChild(cs);pb.appendChild(sb);pb.appendChild(pPdfBtn);pb.appendChild(ib);
+      div.appendChild(pc);div.appendChild(nd);div.appendChild(pb);
+      partsWrap.appendChild(div);
+    });
+
+    grp.appendChild(header);grp.appendChild(partsWrap);
+    wrap.appendChild(grp);
+  });
+  updateToggleAllButton();
+}
+
+function toggleExpandAll(){
+  var grps=document.querySelectorAll('#section-list .lecture-group');
+  var allExp=Array.from(grps).every(function(g){return g.classList.contains('expanded');});
+  grps.forEach(function(g){g.classList.toggle('expanded',!allExp);});
+  var btn=document.getElementById('expandAllBtn');
+  if(btn)btn.textContent=!allExp?'قفل الكل':'فتح الكل';
+}
+
+function toggleAllSections(){
+  const items=document.querySelectorAll('#section-list .section-item');
+  const allActive=Array.from(items).every(el=>el.classList.contains('active'));
+  items.forEach(el=>el.classList.toggle('active',!allActive));
+  LECTURES.forEach(function(l){syncLectureHeaderState(l.idx);});
+  updateToggleAllButton();
+}
+function updateToggleAllButton(){
+  const items=document.querySelectorAll('#section-list .section-item');
+  const activeCount=document.querySelectorAll('#section-list .section-item.active').length;
+  const btn=document.getElementById('selectAllBtn');
+  if(btn)btn.textContent=(activeCount===items.length&&items.length>0)?'إلغاء الكل':'تحديد الكل';
+}
+
+function toggleOptions(t){
+  document.querySelectorAll('.sub-options').forEach(e=>e.classList.remove('show'));
+  const target=document.getElementById(t);if(target)target.classList.add('show');
+  document.querySelectorAll('.action-icon').forEach(e=>e.classList.remove('active'));
+  const activeIcon=document.querySelector(`.action-icon[data-target="${t}"]`);if(activeIcon)activeIcon.classList.add('active');
+}
+function closeAllOptions(){
+  document.querySelectorAll('.sub-options').forEach(e=>e.classList.remove('show'));
+  document.querySelectorAll('.action-icon').forEach(e=>e.classList.remove('active'));
+  const def=document.querySelector('.action-icon[data-target="modeOptions"]');if(def)def.classList.add('active');
+}
+function selectMode(m){state.mode=m;document.querySelectorAll('#modeOptions .action-btn').forEach(e=>{e.classList.toggle('active',e.dataset.mode===m)});closeAllOptions();}
+function selectOrder(o){state.order=o;document.querySelectorAll('#orderOptions .action-btn').forEach(e=>{e.classList.toggle('active',e.dataset.order===o)});closeAllOptions();}
+function selectTranslate(t){state.showTranslation=(t==='yes');document.querySelectorAll('#langOptions .action-btn').forEach(e=>{e.classList.toggle('active',e.dataset.translate===t)});closeAllOptions();}
+function selectTimer(s){state.timerSeconds=s;document.querySelectorAll('#timerOptions .action-btn').forEach(e=>{e.classList.toggle('active',parseInt(e.dataset.timer)===s)});closeAllOptions();}
+function toggleQuizTranslation(){
+  state.showTranslation=!state.showTranslation;
+  document.querySelectorAll('#langOptions .action-btn').forEach(e=>{e.classList.toggle('active',(e.dataset.translate==='yes')===state.showTranslation)});
+  renderQuestion();
+}
+
+function enterApp(){
+  try{
+    document.getElementById('main-screen').style.display='block';
+    buildSectionList();updateHomeStats();
+    setTheme(safeGetLS('informatics_theme')||'light');
+    if(window.speechSynthesis){
+      window.speechSynthesis.getVoices();
+      window.speechSynthesis.onvoiceschanged=()=>{window.speechSynthesis.getVoices();maleEnglishVoice=null;};
+    }
+  }catch(err){
+    const wrap=document.getElementById('section-list');
+    if(wrap)wrap.innerHTML='<div style="color:#ef5350;padding:10px;">خطأ: '+err.message+'</div>';
+  }
+}
+function goHome(){stopTimer();document.getElementById('screen-quiz').classList.remove('active');document.getElementById('screen-results').classList.remove('active');document.getElementById('main-screen').style.display='block';updateHomeStats();}
+function quitQuiz(){if(confirm('متأكد تخرج؟')){stopTimer();goHome();}}
+function resetProgress(){if(confirm('متأكد تصفير التقدم؟')){safeRemoveLS(LS_KEY);updateHomeStats();}}
+function shuffleArray(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a;}
+
+function getQuizPartsList(){
+  var list=[],seen=new Set();
+  state.quizQuestions.forEach(function(q,idx){
+    if(!seen.has(q.sectionName)){
+      seen.add(q.sectionName);
+      var sec=QUESTION_BANK.find(function(s){return s.name===q.sectionName;});
+      list.push({
+        key:q.sectionName,
+        label:(sec?sec.lectureShort+' — '+sec.nameEn:q.sectionName),
+        firstIdx:idx,
+        count:state.quizQuestions.filter(function(x){return x.sectionName===q.sectionName;}).length
+      });
+    }
+  });
+  return list;
+}
+function jumpAdjPart(delta){
+  var q=state.quizQuestions[state.currentIndex];if(!q)return;
+  var parts=getQuizPartsList();
+  var pIdx=parts.findIndex(function(p){return p.key===q.sectionName;});
+  if(pIdx+delta>=0&&pIdx+delta<parts.length){state.currentIndex=parts[pIdx+delta].firstIdx;renderQuestion();}
+}
+function setupQuizPartNav(){
+  var nav=document.getElementById('quiz-part-nav'),sel=document.getElementById('quiz-part-select');
+  if(!nav||!sel)return;
+  var parts=getQuizPartsList();
+  if(parts.length<=1||state.mode!=='practice'){nav.classList.add('hidden');return;}
+  sel.innerHTML='';
+  parts.forEach(function(p){
+    var opt=document.createElement('option');opt.value=p.key;opt.textContent=p.label+' ('+p.count+')';sel.appendChild(opt);
+  });
+  nav.classList.remove('hidden');
+}
+function syncQuizPartNav(){
+  var nav=document.getElementById('quiz-part-nav'),sel=document.getElementById('quiz-part-select');
+  if(!nav||nav.classList.contains('hidden'))return;
+  var q=state.quizQuestions[state.currentIndex];if(!q)return;
+  sel.value=q.sectionName;
+  var parts=getQuizPartsList();
+  var pIdx=parts.findIndex(function(p){return p.key===q.sectionName;});
+  document.getElementById('btn-prev-part').disabled=(pIdx<=0);
+  document.getElementById('btn-next-part').disabled=(pIdx<0||pIdx>=parts.length-1);
+}
+document.getElementById('quiz-part-select').onchange=function(){
+  var k=this.value;
+  var t=state.quizQuestions.findIndex(function(q){return q.sectionName===k;});
+  if(t>=0){state.currentIndex=t;renderQuestion();}
+};
+document.getElementById('btn-prev-part').onclick=function(){jumpAdjPart(-1);};
+document.getElementById('btn-next-part').onclick=function(){jumpAdjPart(1);};
+
+function launchParts(idxs){
+  if(!idxs||!idxs.length){alert('اختار جزء واحد على الأقل!');return;}
+  var qs=[];
+  idxs.forEach(function(idx){
+    var sec=QUESTION_BANK[idx];if(!sec)return;
+    sec.questions.forEach(function(q){
+      qs.push(Object.assign({},q,{sectionName:sec.name,options:q.options.map(function(o){return Object.assign({},o);})}));
+    });
+  });
+  if(!qs.length){alert('هذا الجزء لا يحتوي على أسئلة!');return;}
+  if(state.order==='random')qs=shuffleArray(qs);
+  state.quizQuestions=qs;state.currentIndex=0;state.correctCount=0;state.wrongCount=0;state.sessionMistakes=[];
+  state.questionStates=qs.map(()=>({selectedOption:null,answered:false,isCorrect:false,chosenIdxs:[]}));
+  document.getElementById('main-screen').style.display='none';
+  document.getElementById('screen-quiz').classList.add('active');
+  document.getElementById('screen-results').classList.remove('active');
+  var gc=document.getElementById('questions-grid-container');if(gc)gc.classList.remove('show');
+  setupQuizPartNav();
+  renderQuestion();
+}
+
+function startQuiz(){
+  const activeEls=document.querySelectorAll('#section-list .section-item.active');
+  if(!activeEls.length){alert('اختار جزء واحد على الأقل!');return;}
+  launchParts(Array.from(activeEls).map(el=>parseInt(el.dataset.idx)));
+}
+
+function reviewMistakes(){
+  const p=loadProgress(),mistakeKeys=Object.keys(p.mistakes||{});
+  if(!mistakeKeys.length){alert('مفيش أخطاء للمراجعة 🎉');return;}
+  let qs=[];
+  QUESTION_BANK.forEach(sec=>{sec.questions.forEach(q=>{if(mistakeKeys.includes(qid(sec.name,q.num)))qs.push(Object.assign({},q,{sectionName:sec.name,options:q.options.map(o=>Object.assign({},o))}));});});
+  if(!qs.length){alert('مفيش أخطاء للمراجعة 🎉');return;}
+  state.quizQuestions=qs;state.currentIndex=0;state.correctCount=0;state.wrongCount=0;state.sessionMistakes=[];state.mode='practice';
+  state.questionStates=qs.map(()=>({selectedOption:null,answered:false,isCorrect:false,chosenIdxs:[]}));
+  document.getElementById('main-screen').style.display='none';
+  document.getElementById('screen-quiz').classList.add('active');
+  document.getElementById('screen-results').classList.remove('active');
+  const gc=document.getElementById('questions-grid-container');if(gc)gc.classList.remove('show');
+  setupQuizPartNav();
+  renderQuestion();
+}
+
+function startWeakSectionQuiz(){
+  const link=document.getElementById('weakLink'),idx=link.dataset.sectionIdx;
+  if(idx!==undefined)launchParts([parseInt(idx)]);
+}
+
+function toggleQuestionsGrid(){
+  const gc=document.getElementById('questions-grid-container');if(!gc)return;
+  gc.classList.toggle('show');
+  if(gc.classList.contains('show'))renderGridButtons();
+}
+function renderGridButtons(){
+  var gridDiv=document.getElementById('q-grid-buttons');if(!gridDiv)return;
+  gridDiv.innerHTML='';
+  var groups=[],map=new Map();
+  state.quizQuestions.forEach(function(q,i){
+    if(!map.has(q.sectionName)){
+      var sec=QUESTION_BANK.find(function(s){return s.name===q.sectionName;});
+      var enTitle=sec?(sec.lectureShort+' — '+sec.nameEn):q.sectionName;
+      var g={title:enTitle,items:[]};map.set(q.sectionName,g);groups.push(g);
+    }
+    map.get(q.sectionName).items.push({q:q,i:i});
+  });
+  groups.forEach(function(grp){
+    var t=document.createElement('div');t.className='q-grid-group-title';t.textContent=grp.title;gridDiv.appendChild(t);
+    var grid=document.createElement('div');grid.className='q-grid';
+    grp.items.forEach(function(item){
+      var q=item.q,i=item.i,btn=document.createElement('button');btn.className='grid-btn';
+      btn.textContent=(groups.length>1?q.num:i+1);
+      var st=state.questionStates[i];
+      if(i===state.currentIndex)btn.classList.add('current');
+      if(st&&st.answered)btn.classList.add(st.isCorrect?'answered-correct':'answered-wrong');
+      btn.onclick=function(){goToSpecificQuestion(i);};
+      grid.appendChild(btn);
+    });
+    gridDiv.appendChild(grid);
+  });
+}
+function goToSpecificQuestion(targetIndex){if(targetIndex>=0&&targetIndex<state.quizQuestions.length){state.currentIndex=targetIndex;renderQuestion();}}
+
+function renderQuestion(){
+  const idx=state.currentIndex,q=state.quizQuestions[idx],st=state.questionStates[idx];
+  state.answered=st.answered;state.selectedOptionIdx=st.selectedOption;
+  const total=state.quizQuestions.length;
+  document.getElementById('quiz-position').innerHTML=`<i class="fas fa-question-circle"></i> ${idx+1} / ${total}`;
+  document.getElementById('quiz-score').innerHTML=`<i class="fas fa-check-circle" style="color:var(--success);"></i> ${state.correctCount} <i class="fas fa-times-circle" style="color:var(--danger);margin-right:4px;"></i> ${state.wrongCount}`;
+  document.getElementById('progress-bar').style.width=(idx/total*100)+'%';
+  const qIsTF=isTFQuestion(q);
+  let tagText=`<i class="fas fa-tag"></i> ${q.sectionName}`;
+  if(qIsTF)tagText+=` <span class="tf-badge">صح / غلط</span>`;
+  document.getElementById('q-section-tag').innerHTML=tagText;
+  const transBtn=document.getElementById('btn-toggle-trans');
+  if(transBtn)transBtn.innerHTML=state.showTranslation?'<i class="fas fa-language"></i> ترجمة':'<i class="fas fa-language"></i> EN فقط';
+  const gridToggleBtn=document.getElementById('btn-toggle-grid'),gridContainer=document.getElementById('questions-grid-container');
+  if(state.mode==='practice'){if(gridToggleBtn)gridToggleBtn.style.display='inline-flex';if(gridContainer&&gridContainer.classList.contains('show'))renderGridButtons();}
+  else{if(gridToggleBtn)gridToggleBtn.style.display='none';if(gridContainer)gridContainer.classList.remove('show');}
+
+  wrapEnglishText(`${q.num}. ${q.en}`,document.getElementById('q-en'));
+  const qAr=document.getElementById('q-ar');
+  if(state.showTranslation&&q.ar){qAr.textContent=q.ar;qAr.style.display='block';}
+  else{qAr.textContent='';qAr.style.display='none';}
+
+  const opts=document.getElementById('options');opts.innerHTML='';
+  q.options.forEach((opt,i)=>{
+    const div=document.createElement('div');div.className='option';div.dataset.idx=i;div.dataset.correct=opt.correct?'true':'false';
+    const enDiv=document.createElement('div');enDiv.className='opt-en';wrapEnglishText(opt.en,enDiv);
+    const arDiv=document.createElement('div');arDiv.className='opt-ar';arDiv.textContent=opt.ar||'';arDiv.style.display=state.showTranslation&&opt.ar?'block':'none';
+    const mark=document.createElement('span');mark.className='mark';
+    div.appendChild(enDiv);div.appendChild(arDiv);div.appendChild(mark);
+    div.onclick=()=>onOptionClick(i);
+    opts.appendChild(div);
+  });
+
+  if(st.answered){
+    const chosenIdxs=st.chosenIdxs;
+    document.querySelectorAll('.option').forEach(el=>{
+      const idxOpt=parseInt(el.dataset.idx);el.classList.add('disabled');
+      if(el.dataset.correct==='true'){el.classList.add('correct');}
+      else if(chosenIdxs.includes(idxOpt)){el.classList.add('wrong');}
+      if(st.selectedOption===idxOpt)el.classList.add('selected');
+    });
+    const fb=document.getElementById('feedback');fb.classList.remove('hidden');fb.className='feedback-box '+(st.isCorrect?'correct':'wrong');
+    let correctLabels=qIsTF?((q.options.find(o=>o.correct)||{}).en==='True'?'True (صح)':'False (غلط)'):q.options.map(o=>o.correct?o.en:null).filter(Boolean).join('، ');
+    fb.innerHTML=`<div class="fb-title">${st.isCorrect?'✅ صحيحة!':'❌ غلط'}</div>${!st.isCorrect?`<div><b>الصح:</b> ${correctLabels}</div>`:''}<div class="fb-explain">💡 ${q.explain_ar||''}</div>`;
+  }else{
+    document.getElementById('feedback').classList.add('hidden');document.getElementById('feedback').innerHTML='';
+  }
+
+  const nextBtn=document.getElementById('btn-next'),prevBtn=document.getElementById('btn-prev');
+  prevBtn.disabled=(idx===0);const isLast=idx===total-1;
+  if(state.mode==='test'){
+    nextBtn.disabled=(state.selectedOptionIdx===null);
+    nextBtn.innerHTML=`<i class="fas fa-arrow-left"></i> ${isLast?'إنهاء ✅':'التالي ⬅️'}`;
+    nextBtn.onclick=()=>{
+      if(state.selectedOptionIdx===null)return;
+      if(!state.answered){
+        const q2=state.quizQuestions[state.currentIndex];
+        const isCorrect=isTFQuestion(q2)?((document.querySelector(`.option[data-idx="${state.selectedOptionIdx}"]`)||{}).dataset?.correct==='true'):q2.options[state.selectedOptionIdx].correct;
+        finalizeAnswer(isCorrect,[state.selectedOptionIdx]);
+      }
+      if(state.currentIndex<state.quizQuestions.length-1){state.currentIndex++;renderQuestion();}else{showResults();}
+    };
+  }else{
+    nextBtn.disabled=false;
+    nextBtn.innerHTML=isLast?`<i class="fas fa-flag-checkered"></i> إنهاء`:`<i class="fas fa-arrow-left"></i> التالي`;
+    nextBtn.onclick=()=>{
+      if(!state.answered){alert('يجب اختيار إجابة أولاً!');return;}
+      if(state.currentIndex<state.quizQuestions.length-1){state.currentIndex++;renderQuestion();}else{showResults();}
+    };
+  }
+  syncQuizPartNav();
+  if(!st.answered)startTimer();else stopTimer();
+}
+
+function onOptionClick(i){
+  if(state.answered)return;state.selectedOptionIdx=i;
+  document.querySelectorAll('.option').forEach(el=>el.classList.remove('selected'));
+  document.querySelector(`.option[data-idx="${i}"]`).classList.add('selected');
+  if(state.mode==='test'){document.getElementById('btn-next').disabled=false;}else{submitSingleAnswer(i);}
+}
+function submitSingleAnswer(i){
+  const q=state.quizQuestions[state.currentIndex];
+  const isCorrect=isTFQuestion(q)?(document.querySelector(`.option[data-idx="${i}"]`).dataset.correct==='true'):!!q.options[i].correct;
+  finalizeAnswer(isCorrect,[i]);
+}
+function finalizeAnswer(isCorrect,chosenIdxs){
+  stopTimer();state.answered=true;
+  const idx=state.currentIndex,st=state.questionStates[idx],q=state.quizQuestions[idx];
+  st.selectedOption=state.selectedOptionIdx;st.answered=true;st.isCorrect=isCorrect;st.chosenIdxs=chosenIdxs;
+  if(isCorrect)state.correctCount++;else state.wrongCount++;
+  const p=loadProgress(),key=qid(q.sectionName,q.num);
+  p.attempted=p.attempted||{};p.mistakes=p.mistakes||{};p.attempted[key]=isCorrect?'correct':'wrong';
+  if(isCorrect)delete p.mistakes[key];else p.mistakes[key]=true;
+  saveProgress(p);
+  if(!isCorrect)state.sessionMistakes.push({q,chosenIdxs});
+  renderQuestion();
+}
+function previousQuestion(){if(state.currentIndex>0){state.currentIndex--;renderQuestion();}}
+
+function showResults(){
+  stopTimer();document.getElementById('screen-quiz').classList.remove('active');
+  document.getElementById('screen-results').classList.add('active');document.getElementById('mistakes-list-wrap').classList.add('hidden');
+  const total=state.quizQuestions.length,pct=total?Math.round((state.correctCount/total)*100):0;
+  document.getElementById('result-pct').textContent=pct+'%';document.getElementById('score-circle').style.setProperty('--pct',pct);
+  document.getElementById('res-total').textContent=total;document.getElementById('res-correct').textContent=state.correctCount;document.getElementById('res-wrong').textContent=state.wrongCount;
+  document.getElementById('btn-show-mistakes').classList.toggle('hidden',state.sessionMistakes.length===0);
+}
+
+function showMistakesList(){
+  const wrap=document.getElementById('mistakes-list-wrap'),list=document.getElementById('mistakes-list');list.innerHTML='';
+  state.sessionMistakes.forEach(m=>{
+    const q=m.q;let yourAnswers='',correctAnswers='';
+    if(isTFQuestion(q)){
+      yourAnswers=m.chosenIdxs.length?m.chosenIdxs.map(i=>i===0?'True (صح)':'False (غلط)').join('، '):'لم تُجب (انتهى الوقت)';
+      correctAnswers=(q.options.find(o=>o.correct)||{}).en==='True'?'True (صح)':'False (غلط)';
+    }else{
+      yourAnswers=m.chosenIdxs.length?m.chosenIdxs.map(i=>q.options[i].en).join('، '):'لم تُجب (انتهى الوقت)';
+      correctAnswers=q.options.map(o=>o.correct?o.en:null).filter(Boolean).join('، ');
+    }
+    const div=document.createElement('div');div.className='mistake-item';
+    const toggleBtn=document.createElement('button');toggleBtn.className='mistake-toggle';toggleBtn.innerHTML='<i class="fas fa-eye"></i> عرض السؤال';
+    const detailDiv=document.createElement('div');detailDiv.className='mistake-detail';detailDiv.style.display='none';
+    const qHeader=document.createElement('div');qHeader.style.fontWeight='bold';qHeader.style.marginBottom='8px';qHeader.textContent=`${q.num}. ${q.en}`;detailDiv.appendChild(qHeader);
+    if(q.ar){const qArH=document.createElement('div');qArH.style.color='var(--muted)';qArH.style.marginBottom='8px';qArH.style.direction='rtl';qArH.style.textAlign='right';qArH.textContent=q.ar;detailDiv.appendChild(qArH);}
+    const optsDiv=document.createElement('div');
+    q.options.forEach((opt,i)=>{
+      const row=document.createElement('div');row.className='opt-row';
+      const label=document.createElement('span');label.className='opt-label';label.textContent=opt.en+(opt.ar?' — '+opt.ar:'');
+      const status=document.createElement('span');status.className='opt-status';
+      if(opt.correct){status.textContent='✓';status.style.color='var(--success)';}
+      else if(m.chosenIdxs.includes(i)){status.textContent='✗';status.style.color='var(--danger)';}
+      else{status.textContent='—';status.style.color='var(--muted)';}
+      row.appendChild(label);row.appendChild(status);optsDiv.appendChild(row);
+    });
+    detailDiv.appendChild(optsDiv);
+    const explainDiv=document.createElement('div');explainDiv.style.marginTop='8px';explainDiv.style.fontStyle='italic';explainDiv.style.color='var(--muted)';explainDiv.style.direction='rtl';explainDiv.style.textAlign='right';explainDiv.textContent=`💡 ${q.explain_ar||''}`;detailDiv.appendChild(explainDiv);
+    toggleBtn.onclick=()=>{const vis=detailDiv.style.display!=='none';detailDiv.style.display=vis?'none':'block';toggleBtn.innerHTML=vis?'<i class="fas fa-eye"></i> عرض السؤال':'<i class="fas fa-eye-slash"></i> إخفاء السؤال';};
+    div.innerHTML=`<div class="m-q">${q.num}. ${q.en}</div><div class="m-you">إجابتك: ${yourAnswers}</div><div class="m-correct">الصح: ${correctAnswers}</div>`;
+    div.appendChild(toggleBtn);div.appendChild(detailDiv);list.appendChild(div);
+  });
+  wrap.classList.remove('hidden');wrap.scrollIntoView({behavior:'smooth'});
+}
+
+function stopTimer(){if(state.timerInterval){clearInterval(state.timerInterval);state.timerInterval=null;}const b=document.getElementById('timer-badge');b.classList.add('hidden');b.classList.remove('warn','danger');}
+function startTimer(){stopTimer();if(!state.timerSeconds||state.timerSeconds<=0)return;const badge=document.getElementById('timer-badge');state.timeLeft=state.timerSeconds;badge.classList.remove('hidden','warn','danger');badge.innerHTML=`<i class="fas fa-hourglass-half"></i> ${state.timeLeft}`;state.timerInterval=setInterval(()=>{state.timeLeft--;if(state.timeLeft<=0){badge.innerHTML=`<i class="fas fa-hourglass-end"></i> 0`;stopTimer();onTimeUp();return;}badge.innerHTML=`<i class="fas fa-hourglass-half"></i> ${state.timeLeft}`;badge.classList.toggle('warn',state.timeLeft<=3&&state.timeLeft>1);badge.classList.toggle('danger',state.timeLeft<=1);},1000);}
+function onTimeUp(){if(state.answered)return;finalizeAnswer(false,state.selectedOptionIdx!==null?[state.selectedOptionIdx]:[]);}
+
+function getMaleEnglishVoice(){if(maleEnglishVoice)return maleEnglishVoice;const voices=window.speechSynthesis.getVoices();let v=voices.find(v=>v.lang==='en-US'&&v.name.toLowerCase().includes('male'))||voices.find(v=>v.lang==='en-GB'&&v.name.toLowerCase().includes('male'))||voices.find(v=>v.lang.startsWith('en')&&v.name.toLowerCase().includes('male'))||voices.find(v=>v.lang.startsWith('en'));maleEnglishVoice=v;return v;}
+function speakWord(word){if(!window.speechSynthesis)return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(word);u.lang='en-US';u.rate=.7;u.pitch=1;u.volume=1;const v=getMaleEnglishVoice();if(v)u.voice=v;window.speechSynthesis.speak(u);}
+
+function wrapEnglishText(text,container){
+  if(!container)return;container.innerHTML='';if(!text)return;
+  const tempDiv=document.createElement('div');tempDiv.innerHTML=text;
+  function processNodes(node,target){
+    node.childNodes.forEach(child=>{
+      if(child.nodeType===Node.TEXT_NODE){
+        const words=child.textContent.split(' ');
+        words.forEach((word,idx)=>{
+          if(word.trim()===''){target.appendChild(document.createTextNode(' '));return;}
+          const span=document.createElement('span');span.className='word-en';span.textContent=word;
+          let pressTimer=null;
+          const startPress=()=>{pressTimer=setTimeout(()=>{speakWord(word.replace(/[^a-zA-Z]/g,''));span.classList.add('speaking');setTimeout(()=>span.classList.remove('speaking'),600);const hint=document.getElementById('speech-hint');hint.textContent=`🔊 ${word}`;hint.classList.add('show');setTimeout(()=>hint.classList.remove('show'),900);},800);};
+          const endPress=()=>{if(pressTimer){clearTimeout(pressTimer);pressTimer=null;}};
+          span.addEventListener('pointerdown',startPress);span.addEventListener('pointerup',endPress);span.addEventListener('pointerleave',endPress);
+          span.addEventListener('touchstart',startPress,{passive:true});span.addEventListener('touchend',endPress,{passive:true});
+          target.appendChild(span);
+          if(idx<words.length-1)target.appendChild(document.createTextNode(' '));
+        });
+      }else if(child.nodeType===Node.ELEMENT_NODE){
+        const clone=child.cloneNode(false);target.appendChild(clone);processNodes(child,clone);
+      }
+    });
+  }
+  processNodes(tempDiv,container);
+}
+
+document.addEventListener('click',function(e){const btn=e.target.closest('.big-btn');if(!btn)return;const rect=btn.getBoundingClientRect();const ripple=document.createElement('span');ripple.className='ripple';const size=Math.max(rect.width,rect.height);ripple.style.width=ripple.style.height=size+'px';ripple.style.left=(e.clientX-rect.left-size/2)+'px';ripple.style.top=(e.clientY-rect.top-size/2)+'px';btn.appendChild(ripple);setTimeout(()=>ripple.remove(),500);});
+
+// ===== نظام تصدير وطباعة PDF =====
+function loadScriptOnce(src){
+  if(document.querySelector('script[src="'+src+'"]'))return;
+  var s=document.createElement('script');s.src=src;document.head.appendChild(s);
+}
+loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+
+var pdfTargetSections=[],pdfGenerating=false,pdfCancelRequested=false,QUESTIONS_PER_PAGE=10;
+
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+function getMatchedLectureTitle(indices){
+  var groups=document.querySelectorAll('#section-list .lecture-group');
+  for(var g=0;g<groups.length;g++){
+    var gIdxs=Array.from(groups[g].querySelectorAll('.section-item')).map(el=>parseInt(el.dataset.idx));
+    if(gIdxs.length===indices.length&&gIdxs.every((v,i)=>v===indices[i])){
+      var t=groups[g].querySelector('.lec-title');return t?t.textContent:'';
+    }
+  }
+  return '';
+}
+
+function getPdfSelectionTitle(indices){
+  var lecTitle=getMatchedLectureTitle(indices);
+  if(lecTitle)return lecTitle;
+  if(indices.length===1&&QUESTION_BANK[indices[0]]){
+    var s=QUESTION_BANK[indices[0]];return (s.lectureShort?s.lectureShort+' — ':'')+s.nameEn;
+  }
+  return 'عدد '+indices.length+' أجزاء مختارة';
+}
+
+function openPdfModalForSelected(){
+  var activeEls=document.querySelectorAll('#section-list .section-item.active');
+  if(!activeEls.length){alert('اختار جزء واحد على الأقل لتحميله!');return;}
+  openPdfModal(Array.from(activeEls).map(el=>parseInt(el.dataset.idx)));
+}
+
+function openPdfModal(sectionIndices){
+  if(pdfGenerating)return;
+  pdfTargetSections=(sectionIndices||[]).slice();
+  var totalQ=pdfTargetSections.reduce((sum,idx)=>sum+(QUESTION_BANK[idx]?QUESTION_BANK[idx].questions.length:0),0);
+  document.getElementById('pdfModalTargetInfo').innerHTML='<b>المحتوى:</b> '+esc(getPdfSelectionTitle(pdfTargetSections))+'<br><b>إجمالي الأسئلة:</b> '+totalQ+' سؤال';
+  document.getElementById('pdfIncludeArabic').checked=state.showTranslation;
+  document.getElementById('pdfProgressWrap').classList.remove('show');
+  document.getElementById('pdfProgressFill').style.width='0%';
+  document.getElementById('btnDirectPdf').disabled=false;
+  document.getElementById('btnPrintPdf').disabled=false;
+  document.getElementById('btnCancelPdf').classList.add('hidden');
+  document.getElementById('pdfModal').classList.add('show');
+}
+
+function closePdfModal(){if(!pdfGenerating)document.getElementById('pdfModal').classList.remove('show');}
+function cancelPdfGeneration(){pdfCancelRequested=true;document.getElementById('pdfProgressText').textContent='جارٍ الإلغاء...';}
+
+function setPdfBusyUI(busy){
+  pdfGenerating=busy;
+  document.getElementById('btnDirectPdf').disabled=busy;
+  document.getElementById('btnPrintPdf').disabled=busy;
+  document.getElementById('btnCancelPdf').classList.toggle('hidden',!busy);
+  document.getElementById('pdfProgressWrap').classList.toggle('show',busy);
+}
+
+function getPdfOpts(){
+  return{
+    mode:(document.querySelector('input[name="pdfAnswerMode"]:checked')||{}).value||'solved',
+    includeArabic:document.getElementById('pdfIncludeArabic').checked
+  };
+}
+
+function collectItems(indices){
+  var items=[],gNum=1,multi=indices.length>1;
+  indices.forEach(function(sIdx){
+    var sec=QUESTION_BANK[sIdx];if(!sec)return;
+    sec.questions.forEach(function(q,qIdx){
+      items.push({q:q,num:multi?gNum:q.num,isFirstInPart:(multi&&qIdx===0),part:sec});
+      gNum++;
+    });
+  });
+  return items;
+}
+
+function buildHeader(title,totalQ,mode){
+  var mLabel=mode==='solved'?'محلول بالشرح':(mode==='exam_key'?'امتحان + مفتاح إجابة':'امتحان فقط');
+  return '<div class="pdf-doc-header"><div><h2>'+esc(title)+'</h2></div><div class="pdf-meta">الأسئلة: '+totalQ+' | '+mLabel+' | MR. YASSIN THARWAT</div></div>';
+}
+
+function buildPartBanner(part){
+  var titleEn=(part.lectureShort?part.lectureShort+' — ':'')+part.nameEn;
+  return '<div class="pdf-part-banner"><div class="pb-en">'+esc(titleEn)+'</div><div class="pb-ar">'+esc(part.name)+' ('+part.questions.length+')</div></div>';
+}
+
+function buildQHtml(q,displayNum,opts){
+  var isSolved=(opts.mode==='solved'),qTF=isTFQuestion(q);
+  var tag=qTF?'<span class="pdf-q-tag-inline">T/F</span>':'';
+  var html='<div class="pdf-q-card"><div class="pdf-q-en">'+displayNum+'. '+esc(q.en)+tag+'</div>';
+  if(opts.includeArabic&&q.ar)html+='<div class="pdf-q-ar">'+esc(q.ar)+'</div>';
+  html+='<div class="pdf-opts'+(qTF?' pdf-opts-tf':'')+'">';
+  (q.options||[]).forEach(function(o){
+    var cls=(isSolved&&o.correct)?'pdf-opt correct':'pdf-opt';
+    var mark=(isSolved&&o.correct)?' ✓':'';
+    html+='<div class="'+cls+'"><div class="pdf-opt-en">'+esc(o.en)+mark+'</div>'+((opts.includeArabic&&o.ar)?'<div class="pdf-opt-ar">'+esc(o.ar)+'</div>':'')+'</div>';
+  });
+  html+='</div>';
+  if(isSolved&&q.explain_ar)html+='<div class="pdf-explain">💡 '+esc(q.explain_ar)+'</div>';
+  html+='</div>';
+  return html;
+}
+
+function shortAns(q){
+  if(isTFQuestion(q)){var t=q.options.find(o=>o.correct);return t&&/^true$/i.test(t.en.trim())?'T':'F';}
+  var idx=(q.options||[]).findIndex(o=>o.correct);
+  return idx<0?'-':(['A','B','C','D'][idx]||String(idx+1));
+}
+
+function buildTenPerPageHtmlList(indices,opts){
+  var items=collectItems(indices),titleName=getPdfSelectionTitle(indices),pages=[];
+  for(var start=0;start<items.length;start+=QUESTIONS_PER_PAGE){
+    var chunk=items.slice(start,start+QUESTIONS_PER_PAGE);
+    var inner=(start===0?buildHeader(titleName,items.length,opts.mode):'')+'<div class="pdf-q-grid">';
+    chunk.forEach(function(it){
+      if(it.isFirstInPart)inner+=buildPartBanner(it.part);
+      inner+=buildQHtml(it.q,it.num,opts);
+    });
+    inner+='</div>';
+    pages.push(inner);
+  }
+  if(opts.mode==='exam_key'&&items.length>0){
+    var keyHtml='<div class="pdf-key-title">مفتاح الإجابات (Answer Key)</div><div class="pdf-key-grid">';
+    items.forEach(function(it){keyHtml+='<div class="pdf-key-item">'+it.num+': '+esc(shortAns(it.q))+'</div>';});
+    keyHtml+='</div>';
+    pages.push(keyHtml);
+  }
+  return pages;
+}
+
+function getFileName(indices){
+  var lecTitle=getMatchedLectureTitle(indices);
+  if(lecTitle)return(lecTitle.replace(/[^a-zA-Z0-9]+/g,'_').replace(/^_+|_+$/g,'')||'Foundations_QBank')+'.pdf';
+  if(indices.length===1&&QUESTION_BANK[indices[0]]){
+    var slug=QUESTION_BANK[indices[0]].nameEn.replace(/[^a-zA-Z0-9]+/g,'_').replace(/^_+|_+$/g,'');
+    return(slug||'Foundations_Part')+'.pdf';
+  }
+  return 'Foundations_QBank_'+indices.length+'_Parts.pdf';
+}
+
+async function generateDirectPdf(){
+  if(!pdfTargetSections.length)return;
+  if(typeof html2canvas==='undefined'||!window.jspdf||!window.jspdf.jsPDF){
+    alert('مكتبة إنشاء PDF المباشر غير متاحة بدون نت. هيتم فتح الطباعة والحفظ كـ PDF من المتصفح.');
+    await printAsPdf();return;
+  }
+  var opts=getPdfOpts(),pagesHtml=buildTenPerPageHtmlList(pdfTargetSections,opts);
+  pdfCancelRequested=false;setPdfBusyUI(true);
+  var progText=document.getElementById('pdfProgressText'),progFill=document.getElementById('pdfProgressFill');
+  progText.textContent='جارٍ تجهيز الصفحات (10 أسئلة/صفحة)...';progFill.style.width='15%';
+
+  var staging=document.createElement('div');
+  staging.style.cssText='position:fixed;left:-12000px;top:0;width:1400px;background:#fff;z-index:-1;';
+  document.body.appendChild(staging);
+  var box=document.createElement('div');box.className='pdf-page-box';staging.appendChild(box);
+
+  try{
+    var jsPDF=window.jspdf.jsPDF,pdf=new jsPDF({orientation:'p',unit:'mm',format:'a4'}),total=pagesHtml.length;
+    for(var p=0;p<total;p++){
+      if(pdfCancelRequested){setPdfBusyUI(false);return;}
+      progText.textContent='جارٍ إنشاء صفحة '+(p+1)+' من '+total+'...';
+      progFill.style.width=(20+Math.round(((p+1)/total)*75))+'%';
+      box.innerHTML=pagesHtml[p]+'<div class="pdf-page-footer"><span>صفحة '+(p+1)+' من '+total+'</span><span>Created by MR. YASSIN THARWAT</span></div>';
+      await new Promise(r=>setTimeout(r,15));
+      var canvas=await html2canvas(box,{scale:1.5,useCORS:true,backgroundColor:'#ffffff',logging:false,windowWidth:1400});
+      var imgData=canvas.toDataURL('image/jpeg',0.88),pageW=210,pageH=297,imgW=pageW,imgH=(canvas.height*imgW)/canvas.width,x=0;
+      if(imgH>pageH){var ratio=pageH/imgH;imgH=pageH;imgW=pageW*ratio;x=(pageW-imgW)/2;}
+      if(p>0)pdf.addPage();
+      pdf.addImage(imgData,'JPEG',x,0,imgW,imgH);
+    }
+    progFill.style.width='100%';progText.textContent='تم تجهيز الملف ('+total+' صفحات)!';
+    pdf.save(getFileName(pdfTargetSections));
+    setTimeout(function(){setPdfBusyUI(false);closePdfModal();},500);
+  }catch(err){
+    setPdfBusyUI(false);await printAsPdf();
+  }finally{
+    if(staging.parentNode)staging.parentNode.removeChild(staging);
+  }
+}
+
+async function printAsPdf(){
+  if(!pdfTargetSections.length)return;
+  var opts=getPdfOpts(),pagesHtml=buildTenPerPageHtmlList(pdfTargetSections,opts),total=pagesHtml.length;
+  var fullHtml=pagesHtml.map(function(pageContent,p){
+    return '<div class="pdf-print-page"><div class="pdf-page-box">'+pageContent+'<div class="pdf-page-footer"><span>صفحة '+(p+1)+' من '+total+'</span><span>Created by MR. YASSIN THARWAT</span></div></div></div>';
+  }).join('');
+  document.getElementById('print-area').innerHTML=fullHtml;
+  document.getElementById('pdfModal').classList.remove('show');
+  setTimeout(function(){window.print();},150);
+}
+
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',enterApp);}else{enterApp();}
+</script>
+</body>
+</html>
